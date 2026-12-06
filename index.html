@@ -151,7 +151,7 @@
                     Admin Console Locked
                 </h2>
                 <p class="text-xs text-slate-400 leading-relaxed">
-                    Enter your authorized developer username and registration password to monitor remote QR scans, user locations, and call redirections.
+                    Enter your authorized developer username and registration password to view total users, locations, and call redirections.
                 </p>
             </div>
 
@@ -219,9 +219,9 @@
                     </div>
                 </div>
 
-                <!-- Global Users Joined Counter Beside Developer Login -->
+                <!-- LIVE CONNECTED USERS COUNTER (Increases on Connect, Decreases Immediately on Disconnect) -->
                 <div class="flex items-center gap-2.5">
-                    <div id="user-joined-counter-badge" title="Total unique devices connected across all networks"
+                    <div id="user-joined-counter-badge" title="Live connected users right now (increases when a device connects, reduces immediately when it disconnects)"
                         class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-mono font-extrabold text-xs flex items-center gap-1.5 shadow-sm">
                         <span class="relative flex h-2 w-2">
                             <span id="user-cloud-dot" class="pulse-green relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
@@ -439,7 +439,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 2: SPACIOUS DEVELOPER ADMIN CONTROL & LIVE TELEMETRY (?page=admin)-->
+    <!-- VIEW 2: SPACIOUS DEVELOPER ADMIN CONTROL & TELEMETRY (?page=admin)    -->
     <!-- ===================================================================== -->
     <div id="admin-view" class="hidden min-h-screen flex flex-col justify-between bg-[#070A11]">
         <header class="sticky top-0 z-30 bg-[#0B101B]/95 backdrop-blur-md border-b border-slate-800 px-6 py-4">
@@ -460,21 +460,22 @@
                             <span id="admin-room-badge" class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-mono">
                                 Room: ship.page
                             </span>
-                            <span id="admin-live-counter-badge" class="px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[11px] font-mono font-extrabold">
-                                0 Users Joined • 0 Calls
+                            <span id="admin-live-counter-badge" class="px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-500/35 text-sky-300 text-[11px] font-mono font-extrabold">
+                                0 Total Users • 0 Calls
                             </span>
                         </div>
                         <p class="text-xs text-slate-400 mt-1">
-                            Cross-Network Global Telemetry • Remote Device IDs, Public IPs, ISPs, Live GPS & Call Redirections
+                            Developer Command Center • Total Users, Device IDs, Public IPs, ISPs, Live GPS & Call Redirections
                         </p>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-3">
-                    <span id="admin-users-joined-header-badge"
-                        class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-mono font-extrabold text-xs flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span id="admin-users-joined-count">0 Users Joined</span>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <!-- Developer Header Shows Total Users Only (Not Live Users Joined) -->
+                    <span id="admin-total-users-header-badge" title="Total unique users who have accessed the portal"
+                        class="px-3.5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-300 font-mono font-extrabold text-xs flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                        <span id="admin-total-users-count">0 Total Users</span>
                     </span>
                     <button onclick="lockAdminSession()"
                         title="Lock Admin Console"
@@ -492,12 +493,12 @@
         </header>
 
         <main class="flex-1 w-full max-w-[1440px] mx-auto px-6 sm:px-8 py-8 space-y-8">
-            <!-- Spacious KPI Summary Strip -->
+            <!-- Developer KPI Summary Strip (Reflects Total Users, Not Live Users Joined) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-5">
-                <div class="bg-[#101624] border border-emerald-500/35 rounded-2xl p-6 space-y-1.5">
-                    <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">Users Joined</div>
-                    <div id="stat-users-joined" class="text-3xl font-black text-emerald-400">0</div>
-                    <div class="text-xs text-slate-400">All remote & local devices</div>
+                <div class="bg-[#101624] border border-sky-500/40 rounded-2xl p-6 space-y-1.5">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">Total Users</div>
+                    <div id="stat-total-users" class="text-3xl font-black text-sky-400">0</div>
+                    <div class="text-xs text-slate-400">Cumulative devices connected</div>
                 </div>
                 <div class="bg-[#101624] border border-amber-500/35 rounded-2xl p-6 space-y-1.5">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">QR Scans / GPS</div>
@@ -533,12 +534,12 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
                         <div>
                             <div class="flex items-center gap-2">
-                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                                <span class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400">
-                                    Global Remote Joiners & Live Telemetry
+                                <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+                                <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-400">
+                                    Total Users & Global Telemetry
                                 </span>
                             </div>
-                            <h2 class="text-xl font-black text-white mt-1">All Users Joined, Network IPs, ISPs, GPS & Calls</h2>
+                            <h2 class="text-xl font-black text-white mt-1">All Total Users, Network IPs, ISPs, GPS & Calls</h2>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
@@ -548,7 +549,7 @@
                             </button>
                             <button type="button" data-user-tab="SCAN" onclick="setUserFeedTab('SCAN')"
                                 class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-bold text-xs transition">
-                                Users Joined & GPS
+                                Total Users & GPS
                             </button>
                             <button type="button" data-user-tab="CALL" onclick="setUserFeedTab('CALL')"
                                 class="px-3.5 py-2 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-bold text-xs transition">
@@ -751,7 +752,7 @@
 
                         <div>
                             <label for="admin-base-url" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                                Hosted Website Base URL (e.g. ship.page URL)
+                                Hosted Website Base URL (e.g. GitHub Pages / Cloudflare Pages URL)
                             </label>
                             <input type="text" id="admin-base-url" oninput="previewBuildingQR()"
                                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-300 font-mono text-xs">
@@ -777,7 +778,7 @@
         </main>
     </div>
 
-    <!-- Global Cross-Network Telemetry Engine (MQTT over WSS Retained + ntfy HTTP Backup) -->
+    <!-- Global Cross-Network Telemetry & Real-Time Connected Presence Engine -->
     <script>
         // =========================================================================
         // 1. DEFAULT BUILDINGS DATABASE
@@ -834,26 +835,34 @@
         let detectedPlatformLabel = "Web Device";
         let scanEventEntryId = null;
 
+        // Real-Time Connected Devices Map (visitorId -> { visitorId, buildingId, localReceivedAt })
+        // Drives "Users Joined" on the User screen: increases on connect, reduces immediately on disconnect
+        const livePresenceMap = new Map();
+        const PRESENCE_HEARTBEAT_MS = 2500;
+        const PRESENCE_TTL_MS = 7000;
+        let presenceHeartbeatTimer = null;
+        let presencePruneTimer = null;
+
         // Authorized Developer Credentials (Username -> Registration Password)
         const AUTHORIZED_DEVELOPERS = {
             "Mayank": "12526686",
             "Revant": "12527073"
         };
 
-        // Global Cloud Namespace derived from hosted domain so every scan joins the same room
+        // Global Cloud Namespace derived from hosted domain
         const hostSlug = (window.location.hostname || 'ship_live_local')
             .toLowerCase()
             .replace(/[^a-z0-9]/g, '_')
             .replace(/_+/g, '_')
             .replace(/^_|_$/g, '') || 'ship_live_local';
 
-        const CLOUD_NAMESPACE = `help2am_global_v7_${hostSlug}`;
-        const NTFY_TOPIC = `help2am-global-v7-${hostSlug.slice(0, 32)}`;
+        const CLOUD_NAMESPACE = `help2am_global_v8_${hostSlug}`;
+        const NTFY_TOPIC = `help2am-global-v8-${hostSlug.slice(0, 32)}`;
         const NTFY_URL = `https://ntfy.sh/${NTFY_TOPIC}`;
         const LIVE_CHANNEL_NAME = `help2am_bc_${hostSlug}`;
         const LIVE_RELAY_STORAGE_KEY = `help2am_ls_relay_${hostSlug}`;
 
-        // MQTT over WSS Brokers (Retained messages persist every remote device & call across all networks)
+        // MQTT over WSS Brokers (Retained messages + fast 5s Last Will & Testament for instant disconnect)
         const MQTT_BROKERS = [
             'wss://broker.emqx.io:8084/mqtt',
             'wss://broker.hivemq.com:8884/mqtt'
@@ -865,7 +874,7 @@
         let seenEventSignatures = new Set();
 
         // =========================================================================
-        // 2. INITIALIZATION & ACCURATE DEVICE IDENTITY
+        // 2. INITIALIZATION & DEVICE IDENTITY
         // =========================================================================
         window.addEventListener('DOMContentLoaded', async () => {
             try {
@@ -884,15 +893,18 @@
             loadLocalFallbackState();
             determineRouteAndBuilding();
             initBaseUrls();
+
+            if (currentRoute === 'user' && navigator.onLine !== false) {
+                markLocalPresence(activeLiveVisitorId, true, selectedBuildingId);
+            }
+
             initGlobalCloudTelemetry();
+            startPresenceLoops();
             renderActiveView();
-            updateUsersJoinedBadges();
+            updateCountersUI();
             startClocks();
 
-            // 1. Resolve Public IP + ISP + City immediately
             await resolveNetworkIPAndLocation();
-
-            // 2. Register or refresh this device immediately so remote scans appear even before popup tap
             checkAndShowFirstPermissionModal();
         });
 
@@ -917,13 +929,13 @@
 
         function initPersistentDeviceIdentity() {
             try {
-                let vid = localStorage.getItem('help2am_device_uuid_v7');
+                let vid = localStorage.getItem('help2am_device_uuid_v8');
                 if (!vid) {
                     const randHex = (typeof crypto !== 'undefined' && crypto.randomUUID)
                         ? crypto.randomUUID().replace(/-/g, '').toUpperCase()
                         : (Date.now().toString(16) + Math.random().toString(16).slice(2, 10)).toUpperCase();
                     vid = `DEV-${randHex.slice(0, 4)}-${randHex.slice(4, 8)}`;
-                    localStorage.setItem('help2am_device_uuid_v7', vid);
+                    localStorage.setItem('help2am_device_uuid_v8', vid);
                 }
                 activeLiveVisitorId = vid;
                 deviceShortToken = vid;
@@ -944,13 +956,12 @@
             if (currentRoute === 'admin') return;
             let alreadyGranted = false;
             try {
-                alreadyGranted = localStorage.getItem('help2am_perm_ack_v7') === 'true';
+                alreadyGranted = localStorage.getItem('help2am_perm_ack_v8') === 'true';
             } catch (e) {}
 
             if (!alreadyGranted) {
                 const modal = document.getElementById('device-permission-modal');
                 if (modal) modal.classList.remove('hidden');
-                // Immediately publish remote join to global cloud so admin sees this device right away
                 registerOrRefreshDeviceScan(false);
             } else {
                 registerOrRefreshDeviceScan(true);
@@ -959,7 +970,7 @@
 
         window.confirmDevicePermission = async function(requestGps) {
             try {
-                localStorage.setItem('help2am_perm_ack_v7', 'true');
+                localStorage.setItem('help2am_perm_ack_v8', 'true');
             } catch (e) {}
             const modal = document.getElementById('device-permission-modal');
             if (modal) modal.classList.add('hidden');
@@ -972,7 +983,6 @@
         };
 
         async function resolveNetworkIPAndLocation() {
-            // 1. Primary fast HTTPS CORS endpoint: ipwho.is (returns IP, ISP, City, Region, Lat/Lng)
             try {
                 const resp = await fetch('https://ipwho.is/', { cache: 'no-store' });
                 if (resp.ok) {
@@ -995,7 +1005,6 @@
                 }
             } catch (e) {}
 
-            // 2. Fallback IP lookup via api.ipify.org if ipwho.is was blocked
             if (detectedPublicIP === "Resolving IP...") {
                 try {
                     const ipResp = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
@@ -1016,8 +1025,6 @@
             }
         }
 
-        // Deduplicated Scan Registration: 1 scan record per Device ID + Building
-        // Refreshing the browser updates IP/GPS in place without inflating scan counts
         async function registerOrRefreshDeviceScan(triggerGpsPrompt = true) {
             const b = getActiveBuilding();
             const dedupeStorageKey = `help2am_scan_entry_${activeLiveVisitorId}_${selectedBuildingId}`;
@@ -1049,7 +1056,7 @@
                 recordEvent({
                     eventId: scanEventEntryId,
                     category: 'SCAN',
-                    action: `Remote User Joined (${b.name})`,
+                    action: `User Connected (${b.name})`,
                     buildingId: selectedBuildingId,
                     buildingName: b.name,
                     targetLabel: `${deviceShortToken} • ${detectedPlatformLabel}`,
@@ -1113,7 +1120,144 @@
         }
 
         // =========================================================================
-        // 3. GLOBAL CROSS-NETWORK MQTT OVER WSS (RETAINED) + NTFY HTTP BACKUP
+        // 3. LIVE CONNECTED PRESENCE ENGINE (Users Joined on User Screen Only)
+        // =========================================================================
+        function markLocalPresence(visitorId, isOnline, buildingId) {
+            if (!visitorId) return;
+            if (isOnline) {
+                livePresenceMap.set(visitorId, {
+                    visitorId,
+                    buildingId: buildingId || selectedBuildingId,
+                    localReceivedAt: Date.now()
+                });
+            } else {
+                livePresenceMap.delete(visitorId);
+            }
+            updateCountersUI();
+        }
+
+        function publishUserPresence(isOnline, qosLevel = 1) {
+            if (!activeLiveVisitorId) return;
+            const topic = `${CLOUD_NAMESPACE}/presence/${activeLiveVisitorId}`;
+            const b = getActiveBuilding();
+
+            if (isOnline && currentRoute === 'user' && navigator.onLine !== false) {
+                markLocalPresence(activeLiveVisitorId, true, b.id);
+                const presenceObj = {
+                    visitorId: activeLiveVisitorId,
+                    buildingId: b.id,
+                    buildingName: b.name,
+                    platform: detectedPlatformLabel,
+                    online: true,
+                    ts: Date.now()
+                };
+                const payloadStr = JSON.stringify(presenceObj);
+
+                if (mqttClient && mqttConnected) {
+                    try {
+                        mqttClient.publish(topic, payloadStr, { retain: true, qos: qosLevel });
+                    } catch (e) {}
+                } else {
+                    outboundPublishQueue.push({ topic, payload: payloadStr, retain: true });
+                }
+
+                const envelope = { type: 'PRESENCE_PING', presence: presenceObj };
+                const serialized = JSON.stringify(envelope);
+                try { if (liveBroadcastChannel) liveBroadcastChannel.postMessage(envelope); } catch (e) {}
+                try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, serialized); } catch (e) {}
+            } else {
+                markLocalPresence(activeLiveVisitorId, false);
+
+                if (mqttClient && mqttConnected) {
+                    try {
+                        mqttClient.publish(topic, '', { retain: true, qos: 1 });
+                    } catch (e) {}
+                }
+
+                const leaveEnvelope = { type: 'PRESENCE_LEAVE', visitorId: activeLiveVisitorId };
+                const serializedLeave = JSON.stringify(leaveEnvelope);
+                try { if (liveBroadcastChannel) liveBroadcastChannel.postMessage(leaveEnvelope); } catch (e) {}
+                try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, serializedLeave); } catch (e) {}
+                try {
+                    if (navigator.sendBeacon) {
+                        navigator.sendBeacon(NTFY_URL, new Blob([serializedLeave], { type: 'text/plain;charset=UTF-8' }));
+                    } else {
+                        fetch(NTFY_URL, { method: 'POST', body: serializedLeave, keepalive: true }).catch(() => {});
+                    }
+                } catch (e) {}
+            }
+        }
+
+        function startPresenceLoops() {
+            // Fast 2.5s heartbeat while user is actively connected on the web app
+            presenceHeartbeatTimer = setInterval(() => {
+                if (currentRoute === 'user' && document.visibilityState === 'visible' && navigator.onLine !== false) {
+                    publishUserPresence(true, 0);
+                }
+            }, PRESENCE_HEARTBEAT_MS);
+
+            // Fast 1.5s expiry sweep so abrupt phone disconnects drop within ~7 seconds
+            presencePruneTimer = setInterval(() => {
+                const now = Date.now();
+                let removedAny = false;
+                for (const [vid, info] of livePresenceMap.entries()) {
+                    if (vid === activeLiveVisitorId && currentRoute === 'user' && document.visibilityState === 'visible' && navigator.onLine !== false) {
+                        info.localReceivedAt = now;
+                        continue;
+                    }
+                    if (now - (info.localReceivedAt || 0) > PRESENCE_TTL_MS) {
+                        livePresenceMap.delete(vid);
+                        removedAny = true;
+                        if (mqttClient && mqttConnected) {
+                            try {
+                                mqttClient.publish(`${CLOUD_NAMESPACE}/presence/${vid}`, '', { retain: true, qos: 0 });
+                            } catch (e) {}
+                        }
+                    }
+                }
+                if (removedAny) {
+                    updateCountersUI();
+                }
+            }, 1500);
+        }
+
+        // Immediate disconnect signals when user closes tab, switches app, locks phone, or loses internet
+        window.addEventListener('pagehide', () => {
+            if (currentRoute === 'user') publishUserPresence(false, 1);
+        });
+        window.addEventListener('beforeunload', () => {
+            if (currentRoute === 'user') publishUserPresence(false, 1);
+        });
+        window.addEventListener('offline', () => {
+            if (currentRoute === 'user') publishUserPresence(false, 1);
+        });
+        window.addEventListener('online', () => {
+            if (currentRoute === 'user' && document.visibilityState === 'visible') {
+                publishUserPresence(true, 1);
+            }
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'hidden') {
+                if (currentRoute === 'user') {
+                    publishUserPresence(false, 1);
+                }
+            } else if (document.visibilityState === 'visible') {
+                if (currentRoute === 'user' && navigator.onLine !== false) {
+                    publishUserPresence(true, 1);
+                }
+                try {
+                    const pendingRaw = localStorage.getItem('help2am_pending_call_flush');
+                    if (pendingRaw) {
+                        const pendingEntry = JSON.parse(pendingRaw);
+                        publishRetainedCloudRecord('calls', pendingEntry.eventId, pendingEntry);
+                        localStorage.removeItem('help2am_pending_call_flush');
+                    }
+                } catch (e) {}
+            }
+        });
+
+        // =========================================================================
+        // 4. GLOBAL CROSS-NETWORK MQTT OVER WSS (RETAINED + WILL) + NTFY BACKUP
         // =========================================================================
         function initGlobalCloudTelemetry() {
             const roomBadge = document.getElementById('admin-room-badge');
@@ -1121,7 +1265,6 @@
                 roomBadge.textContent = `Room: ${window.location.hostname || 'local'}`;
             }
 
-            // Same-browser tab sync
             try {
                 if (typeof BroadcastChannel !== 'undefined') {
                     liveBroadcastChannel = new BroadcastChannel(LIVE_CHANNEL_NAME);
@@ -1131,10 +1274,7 @@
                 }
             } catch (e) {}
 
-            // Global Cross-Device MQTT over WebSockets (Retained Messages)
             connectMqttBroker(0);
-
-            // Secondary HTTPS ntfy.sh fallback for networks blocking WebSocket ports
             initNtfyFallback();
         }
 
@@ -1146,23 +1286,37 @@
             const brokerUrl = MQTT_BROKERS[brokerIdx % MQTT_BROKERS.length];
             const clientId = `h2am_${activeLiveVisitorId || 'cli'}_${Math.random().toString(16).slice(2, 8)}`;
 
+            // Fast 5s keepalive + Last Will so abrupt phone/network disconnects clear presence immediately
+            const connectOpts = {
+                clientId,
+                clean: true,
+                connectTimeout: 6000,
+                reconnectPeriod: 3000,
+                keepalive: 5
+            };
+
+            if (activeLiveVisitorId) {
+                connectOpts.will = {
+                    topic: `${CLOUD_NAMESPACE}/presence/${activeLiveVisitorId}`,
+                    payload: '',
+                    retain: true,
+                    qos: 1
+                };
+            }
+
             try {
-                mqttClient = mqtt.connect(brokerUrl, {
-                    clientId,
-                    clean: true,
-                    connectTimeout: 6000,
-                    reconnectPeriod: 3000,
-                    keepalive: 30
-                });
+                mqttClient = mqtt.connect(brokerUrl, connectOpts);
 
                 mqttClient.on('connect', () => {
                     mqttConnected = true;
                     updateCloudConnectionStatus(true, 'GLOBAL CLOUD LIVE');
 
-                    // Subscribe to all retained & live records in this site's cloud namespace
                     mqttClient.subscribe(`${CLOUD_NAMESPACE}/#`, { qos: 1 });
 
-                    // Flush any queued messages recorded before broker finished handshake
+                    if (currentRoute === 'user' && document.visibilityState === 'visible') {
+                        publishUserPresence(true, 1);
+                    }
+
                     while (outboundPublishQueue.length > 0) {
                         const msg = outboundPublishQueue.shift();
                         mqttClient.publish(msg.topic, msg.payload, { retain: msg.retain, qos: 1 });
@@ -1171,7 +1325,29 @@
 
                 mqttClient.on('message', (topic, messageBuf) => {
                     const raw = messageBuf ? messageBuf.toString() : '';
-                    if (!raw) return; // Empty retained payload means record was cleared
+
+                    // Handle Presence Topics (Drives "Users Joined" on User Screen)
+                    const presencePrefix = `${CLOUD_NAMESPACE}/presence/`;
+                    if (topic.startsWith(presencePrefix)) {
+                        const vidFromTopic = topic.slice(presencePrefix.length);
+                        if (!raw) {
+                            markLocalPresence(vidFromTopic, false);
+                            return;
+                        }
+                        try {
+                            const pData = JSON.parse(raw);
+                            if (pData && pData.online && pData.visitorId) {
+                                markLocalPresence(pData.visitorId, true, pData.buildingId);
+                            } else {
+                                markLocalPresence(vidFromTopic, false);
+                            }
+                        } catch (e) {
+                            markLocalPresence(vidFromTopic, false);
+                        }
+                        return;
+                    }
+
+                    if (!raw) return;
 
                     try {
                         const parsed = JSON.parse(raw);
@@ -1191,7 +1367,7 @@
                                 const isNew = upsertHistoryEntryLive(parsed);
                                 if (isNew && currentRoute === 'admin' && isAdminAuthenticated) {
                                     if (parsed.category === 'SCAN' && parsed.visitorId !== activeLiveVisitorId) {
-                                        showToast(`REMOTE USER JOINED (${parsed.visitorId}): ${parsed.buildingName}`);
+                                        showToast(`NEW USER (${parsed.visitorId}): ${parsed.buildingName}`);
                                     } else if (parsed.category === 'CALL' && parsed.visitorId !== activeLiveVisitorId) {
                                         showToast(`REMOTE CALL (${parsed.visitorId}): ${parsed.action}`);
                                     }
@@ -1239,7 +1415,6 @@
                 outboundPublishQueue.push({ topic, payload, retain: true });
             }
 
-            // Also broadcast to local tabs & ntfy HTTPS fallback
             if (dataObj) {
                 const envelope = { type: bucket === 'buildings' ? 'BUILDING_UPSERT' : 'LOG_ENTRY', entry: dataObj, building: dataObj };
                 const serialized = JSON.stringify(envelope);
@@ -1293,7 +1468,11 @@
 
         function handleIncomingCloudPayload(payload) {
             if (!payload || !payload.type) return;
-            if (payload.type === 'LOG_ENTRY' && payload.entry) {
+            if (payload.type === 'PRESENCE_PING' && payload.presence && payload.presence.visitorId) {
+                markLocalPresence(payload.presence.visitorId, true, payload.presence.buildingId);
+            } else if (payload.type === 'PRESENCE_LEAVE' && payload.visitorId) {
+                markLocalPresence(payload.visitorId, false);
+            } else if (payload.type === 'LOG_ENTRY' && payload.entry) {
                 upsertHistoryEntryLive(payload.entry);
             } else if (payload.type === 'BUILDING_UPSERT' && payload.building && payload.building.id) {
                 buildingsMap[payload.building.id] = payload.building;
@@ -1309,22 +1488,8 @@
             }
         }
 
-        // Flush any pending call event when mobile user switches back from Phone dialer
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'visible') {
-                try {
-                    const pendingRaw = localStorage.getItem('help2am_pending_call_flush');
-                    if (pendingRaw) {
-                        const pendingEntry = JSON.parse(pendingRaw);
-                        publishRetainedCloudRecord('calls', pendingEntry.eventId, pendingEntry);
-                        localStorage.removeItem('help2am_pending_call_flush');
-                    }
-                } catch (e) {}
-            }
-        });
-
         // =========================================================================
-        // 4. BUILDING & ROUTING HELPERS
+        // 5. BUILDING & ROUTING HELPERS
         // =========================================================================
         function initBaseUrls() {
             const baseInput = document.getElementById('admin-base-url');
@@ -1332,7 +1497,7 @@
             const currentHref = window.location.href || '';
             const cleanBase = currentHref.startsWith('http')
                 ? currentHref.split('?')[0]
-                : 'https://your-site.ship.page';
+                : 'https://your-site.pages.dev';
             if (!baseInput.value || !baseInput.value.trim()) {
                 baseInput.value = cleanBase;
             }
@@ -1411,6 +1576,13 @@
             }
             currentRoute = route;
 
+            if (route === 'user') {
+                publishUserPresence(true, 1);
+                registerOrRefreshDeviceScan(false);
+            } else {
+                publishUserPresence(false, 1);
+            }
+
             try {
                 if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
                     const url = new URL(window.location.href);
@@ -1475,8 +1647,8 @@
 
         function loadLocalFallbackState() {
             try {
-                const rawBuildings = localStorage.getItem('help2am_buildings_v7');
-                const rawLogs = localStorage.getItem('help2am_logs_v7');
+                const rawBuildings = localStorage.getItem('help2am_buildings_v8');
+                const rawLogs = localStorage.getItem('help2am_logs_v8');
                 buildingsMap = rawBuildings ? JSON.parse(rawBuildings) : { ...DEFAULT_BUILDINGS };
                 historyLogs = rawLogs ? JSON.parse(rawLogs) : [];
                 seenEventSignatures = new Set(
@@ -1491,8 +1663,8 @@
 
         function saveLocalFallbackState() {
             try {
-                localStorage.setItem('help2am_buildings_v7', JSON.stringify(buildingsMap));
-                localStorage.setItem('help2am_logs_v7', JSON.stringify(historyLogs));
+                localStorage.setItem('help2am_buildings_v8', JSON.stringify(buildingsMap));
+                localStorage.setItem('help2am_logs_v8', JSON.stringify(historyLogs));
             } catch (e) {}
         }
 
@@ -1501,9 +1673,9 @@
                 try {
                     handleIncomingCloudPayload(JSON.parse(e.newValue));
                 } catch (err) {}
-            } else if (e.key === 'help2am_buildings_v7' || e.key === 'help2am_logs_v7') {
+            } else if (e.key === 'help2am_buildings_v8' || e.key === 'help2am_logs_v8') {
                 loadLocalFallbackState();
-                updateUsersJoinedBadges();
+                updateCountersUI();
                 if (currentRoute === 'user') renderUserEmergencyScreen();
                 if (currentRoute === 'admin' && isAdminAuthenticated) renderAdminDashboard();
             }
@@ -1527,7 +1699,7 @@
         }
 
         // =========================================================================
-        // 5. CALL REDIRECTION & SHARE HANDLERS (Global Cloud Flush Before Dialer)
+        // 6. CALL REDIRECTION & SHARE HANDLERS
         // =========================================================================
         window.handleUserCall = function(event, contactType) {
             if (event) event.preventDefault();
@@ -1576,7 +1748,6 @@
                 localStorage.setItem('help2am_pending_call_flush', JSON.stringify(createdEntry));
             } catch (e) {}
 
-            // Allow 350ms for MQTT QoS 1 & sendBeacon to transmit before mobile OS opens dialer
             setTimeout(() => {
                 window.location.href = `tel:${phone}`;
             }, 350);
@@ -1934,9 +2105,13 @@
         };
 
         // =========================================================================
-        // 6. TELEMETRY DATA STORE & SEPARATED CLEAR HANDLERS
+        // 7. COUNTERS: "USERS JOINED" (USER VIEW ONLY) vs "TOTAL USERS" (ADMIN ONLY)
         // =========================================================================
-        function getUsersJoinedCount() {
+        function getConnectedUsersCount() {
+            return livePresenceMap.size;
+        }
+
+        function getTotalUsersCount() {
             const uniqueVisitors = new Set();
             let fallbackScanCount = 0;
             for (const item of historyLogs) {
@@ -1951,17 +2126,26 @@
             return uniqueVisitors.size + fallbackScanCount;
         }
 
-        function updateUsersJoinedBadges() {
-            const count = getUsersJoinedCount();
-            const label = `${count} ${count === 1 ? 'User' : 'Users'} Joined`;
+        function updateCountersUI() {
+            const connectedCount = getConnectedUsersCount();
+            const totalUsersCount = getTotalUsersCount();
+
+            // 1. User Screen Top Header: "X Users Joined" (live connected devices; reduces immediately on disconnect)
             const userCountText = document.getElementById('user-joined-count-text');
-            if (userCountText) userCountText.textContent = label;
+            if (userCountText) {
+                userCountText.textContent = `${connectedCount} ${connectedCount === 1 ? 'User' : 'Users'} Joined`;
+            }
 
-            const adminHeaderCount = document.getElementById('admin-users-joined-count');
-            if (adminHeaderCount) adminHeaderCount.textContent = label;
+            // 2. Developer Admin Screen: "Total Users" ONLY (not "Users Joined")
+            const adminTotalUsersHeader = document.getElementById('admin-total-users-count');
+            if (adminTotalUsersHeader) {
+                adminTotalUsersHeader.textContent = `${totalUsersCount} ${totalUsersCount === 1 ? 'Total User' : 'Total Users'}`;
+            }
 
-            const adminKpiCount = document.getElementById('stat-users-joined');
-            if (adminKpiCount) adminKpiCount.textContent = String(count);
+            const adminTotalUsersKpi = document.getElementById('stat-total-users');
+            if (adminTotalUsersKpi) {
+                adminTotalUsersKpi.textContent = String(totalUsersCount);
+            }
         }
 
         function upsertHistoryEntryLive(entry) {
@@ -1976,7 +2160,7 @@
             historyLogs.unshift(normalized);
             historyLogs.sort((a, b) => (b.timestampMs || 0) - (a.timestampMs || 0));
             saveLocalFallbackState();
-            updateUsersJoinedBadges();
+            updateCountersUI();
 
             if (currentRoute === 'admin' && isAdminAuthenticated) {
                 updateAdminKPIs();
@@ -1997,7 +2181,7 @@
             });
             if (changed) {
                 saveLocalFallbackState();
-                updateUsersJoinedBadges();
+                updateCountersUI();
                 if (currentRoute === 'admin' && isAdminAuthenticated) {
                     updateAdminKPIs();
                     renderHistoryFeed();
@@ -2041,7 +2225,7 @@
         function updateAdminKPIs() {
             const qrClicksCount = historyLogs.filter(l => l.category === 'SCAN').length;
             const callCount = historyLogs.filter(l => l.category === 'CALL').length;
-            const usersJoinedCount = getUsersJoinedCount();
+            const totalUsersCount = getTotalUsersCount();
 
             document.getElementById('stat-buildings').textContent = Object.keys(buildingsMap).length;
             document.getElementById('stat-calls').textContent = callCount;
@@ -2052,17 +2236,17 @@
             if (loginStat) {
                 loginStat.textContent = historyLogs.filter(l => l.category === 'DEV_LOGIN').length;
             }
-            const usersJoinedKpi = document.getElementById('stat-users-joined');
-            if (usersJoinedKpi) {
-                usersJoinedKpi.textContent = String(usersJoinedCount);
+            const totalUsersKpi = document.getElementById('stat-total-users');
+            if (totalUsersKpi) {
+                totalUsersKpi.textContent = String(totalUsersCount);
             }
-            const adminHeaderCount = document.getElementById('admin-users-joined-count');
-            if (adminHeaderCount) {
-                adminHeaderCount.textContent = `${usersJoinedCount} ${usersJoinedCount === 1 ? 'User' : 'Users'} Joined`;
+            const adminTotalUsersHeader = document.getElementById('admin-total-users-count');
+            if (adminTotalUsersHeader) {
+                adminTotalUsersHeader.textContent = `${totalUsersCount} ${totalUsersCount === 1 ? 'Total User' : 'Total Users'}`;
             }
             const liveCounterBadge = document.getElementById('admin-live-counter-badge');
             if (liveCounterBadge) {
-                liveCounterBadge.textContent = `${usersJoinedCount} Joined • ${callCount} Calls`;
+                liveCounterBadge.textContent = `${totalUsersCount} ${totalUsersCount === 1 ? 'Total User' : 'Total Users'} • ${callCount} Calls`;
             }
         }
 
@@ -2088,7 +2272,7 @@
             }
             historyLogs = historyLogs.filter((item) => !shouldRemoveFn(item));
             saveLocalFallbackState();
-            updateUsersJoinedBadges();
+            updateCountersUI();
 
             if (currentRoute === 'admin' && isAdminAuthenticated) {
                 updateAdminKPIs();
@@ -2096,7 +2280,7 @@
             }
         }
 
-        // 1. Clear ONLY User Activity Logs (Remote Joiners, GPS & Call Redirections)
+        // 1. Clear ONLY User Activity Logs (Total Users History, GPS & Call Redirections)
         window.clearUserLogs = function() {
             const isUserRecord = (item) => item.category === 'SCAN' || item.category === 'CALL';
 
@@ -2115,7 +2299,7 @@
 
             applyScopedLogRemoval(isUserRecord);
             broadcastScopedClear('CLEAR_USER_LOGS');
-            showToast("User activity & call logs cleared (Developer logs preserved).");
+            showToast("User logs cleared (Developer logs preserved).");
         };
 
         // 2. Clear ONLY Developer Audit Logs (Developer Logins & Admin Edits)
@@ -2172,7 +2356,6 @@
             const filterSelect = document.getElementById('history-building-filter');
             const buildingFilter = filterSelect ? (filterSelect.value || 'ALL') : 'ALL';
 
-            // 1) GLOBAL REMOTE & LOCAL USER EVENTS (Device IDs, Platforms, IPs, ISPs, GPS & Call Redirections)
             if (userContainer) {
                 const userEvents = historyLogs.filter((item) => {
                     const isUserCat = item.category === 'SCAN' || item.category === 'CALL';
@@ -2191,11 +2374,10 @@
                 } else {
                     userContainer.innerHTML = userEvents.slice(0, 150).map((item) => {
                         const isCall = item.category === 'CALL';
-                        const isRemote = item.visitorId && item.visitorId !== activeLiveVisitorId;
                         const badgeClass = isCall
                             ? 'bg-red-500/20 text-red-300 border-red-500/40'
-                            : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
-                        const badgeText = isCall ? 'CALL REDIRECTION' : (isRemote ? 'REMOTE USER JOINED' : 'DEVICE JOINED / GPS');
+                            : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
+                        const badgeText = isCall ? 'CALL REDIRECTION' : 'USER RECORD';
 
                         const locText = item.locationLabel
                             ? `${escapeHTML(item.locationLabel)}${item.gps ? ` • (${escapeHTML(item.gps)}${item.gpsAccuracy ? ` ${escapeHTML(item.gpsAccuracy)}` : ''})` : ''}`
@@ -2205,7 +2387,7 @@
                             : '';
 
                         return `
-                            <div class="p-5 rounded-2xl bg-[#0B101B] border ${isCall ? 'border-red-500/35' : (isRemote ? 'border-emerald-400/50' : 'border-emerald-500/25')} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="p-5 rounded-2xl bg-[#0B101B] border ${isCall ? 'border-red-500/35' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <div class="space-y-2 min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <span class="px-2.5 py-0.5 rounded-md border text-[10px] font-extrabold uppercase ${badgeClass}">${badgeText}</span>
@@ -2233,7 +2415,6 @@
                 }
             }
 
-            // 2) DEVELOPER LOGINS & ADMIN MODIFICATIONS (Separated Panel)
             if (devContainer) {
                 const devEvents = historyLogs.filter(
                     (item) => item.category === 'DEV_LOGIN' || item.category === 'ADMIN'
@@ -2310,6 +2491,7 @@
 
                 if (errEl) errEl.classList.add('hidden');
                 currentRoute = 'admin';
+                publishUserPresence(false, 1);
                 updateAdminHeaderIdentity();
 
                 if (!devLoginLoggedThisSession) {
@@ -2334,7 +2516,7 @@
                 }
 
                 renderActiveView();
-                showToast(`Welcome back, ${matchedUserKey}! Global telemetry active.`);
+                showToast(`Welcome back, ${matchedUserKey}!`);
             } else {
                 isAdminAuthenticated = false;
                 if (errEl) errEl.classList.remove('hidden');
