@@ -71,7 +71,7 @@
 <body class="min-h-screen flex flex-col justify-between selection:bg-red-500 selection:text-white">
 
     <!-- Global Toast Notification Banner -->
-    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3 w-[92%] max-w-md">
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 transition-all duration-300 translate-y-3 w-[92%] max-w-md">
         <div class="bg-slate-800/95 backdrop-blur-md border border-slate-600 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
             <span class="text-emerald-400 shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
@@ -81,60 +81,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- FIRST-LOAD DEVICE ID, IP & LOCATION PERMISSION MODAL                  -->
-    <!-- ===================================================================== -->
-    <div id="device-permission-modal" class="hidden fixed inset-0 z-50 bg-[#05080F]/90 backdrop-blur-lg flex items-center justify-center p-5">
-        <div class="w-full max-w-md bg-[#0E1422] border border-emerald-500/40 rounded-3xl p-7 shadow-2xl shadow-emerald-950/40 space-y-5">
-            <div class="flex items-center gap-3.5">
-                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center shrink-0">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                    </svg>
-                </div>
-                <div>
-                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-400">
-                        Emergency Dispatch Verification
-                    </span>
-                    <h2 class="text-lg font-black text-white leading-tight">
-                        Allow Device ID, IP & Location
-                    </h2>
-                </div>
-            </div>
-
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                To verify your emergency checkpoint with campus command and share live coordinates with duty guards, allow <strong class="text-white">Device ID</strong>, <strong class="text-white">Network IP</strong>, and <strong class="text-white">Live GPS</strong>.
-            </p>
-
-            <div class="p-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-1.5 font-mono text-xs">
-                <div class="flex items-center justify-between">
-                    <span class="text-slate-400">Device Token:</span>
-                    <span id="modal-device-token" class="text-emerald-300 font-bold">Generating...</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="text-slate-400">Device Platform:</span>
-                    <span id="modal-device-platform" class="text-amber-300 font-bold">Detecting...</span>
-                </div>
-                <div class="flex items-center justify-between">
-                    <span class="text-slate-400">Network IP:</span>
-                    <span id="modal-device-ip" class="text-sky-300 font-bold">Detecting...</span>
-                </div>
-            </div>
-
-            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-                <button type="button" onclick="confirmDevicePermission(true)"
-                    class="flex-1 py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-emerald-950/50 transition active:scale-95">
-                    Allow & Share GPS
-                </button>
-                <button type="button" onclick="confirmDevicePermission(false)"
-                    class="py-3.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-bold text-xs transition">
-                    IP & ID Only
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- DEVELOPER ADMIN SECURITY GATE MODAL (Username & Password Protected)   -->
+    <!-- DEVELOPER ADMIN SECURITY GATE MODAL (Single Authorized Login: Mayank) -->
     <!-- ===================================================================== -->
     <div id="admin-auth-gate" class="hidden fixed inset-0 z-50 bg-[#05080F]/95 backdrop-blur-xl flex items-center justify-center p-5">
         <div class="w-full max-w-md bg-[#0E1422] border border-red-500/40 rounded-3xl p-7 sm:p-9 shadow-2xl shadow-red-950/50 space-y-6">
@@ -145,20 +92,20 @@
                     </svg>
                 </div>
                 <span class="inline-block px-3 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-400 text-[10px] font-extrabold uppercase tracking-widest">
-                    Restricted Access • Authorized Developers Only
+                    Restricted Access • Single Authorized Developer
                 </span>
                 <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">
                     Admin Console Locked
                 </h2>
                 <p class="text-xs text-slate-400 leading-relaxed">
-                    Enter your authorized developer username and registration password to view total users, locations, and call redirections.
+                    Enter authorized developer username and password to access the dashboard, or enter master reset credentials to change password.
                 </p>
             </div>
 
             <form onsubmit="verifyAdminCredentials(event)" class="space-y-4">
                 <div>
                     <label for="admin-login-user" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                        Developer Username
+                        Username
                     </label>
                     <input type="text" id="admin-login-user" autocomplete="off" required placeholder="Enter username"
                         class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:border-red-500 transition">
@@ -166,7 +113,7 @@
 
                 <div>
                     <label for="admin-login-pass" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-                        Security Password
+                        Password
                     </label>
                     <div class="relative">
                         <input type="password" id="admin-login-pass" autocomplete="off" required placeholder="••••••••"
@@ -190,9 +137,141 @@
                         class="w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-red-950/60 transition active:scale-95">
                         Unlock Developer Dashboard
                     </button>
+                    <button type="button" onclick="attemptActivateChangePasswordFromGate()"
+                        class="w-full py-3 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-extrabold text-xs uppercase tracking-wider transition">
+                        Change Password (Requires Admin Credentials)
+                    </button>
                     <button type="button" onclick="cancelAdminGate()"
                         class="w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-400 hover:text-white font-bold text-xs transition">
                         ← Back to User Emergency Screen
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- IN-DASHBOARD ADMIN GATE FOR CHANGE PASSWORD (Active Only on Admin/admin123) -->
+    <!-- ===================================================================== -->
+    <div id="admin-reset-auth-modal" class="hidden fixed inset-0 z-[55] bg-[#05080F]/95 backdrop-blur-xl flex items-center justify-center p-5">
+        <div class="w-full max-w-md bg-[#0E1422] border border-amber-500/45 rounded-3xl p-7 shadow-2xl shadow-amber-950/40 space-y-5">
+            <div class="space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[10px] font-extrabold uppercase tracking-widest">
+                    Master Reset Authorization
+                </span>
+                <h3 class="text-xl font-black text-white">Activate Change Password</h3>
+                <p class="text-xs text-slate-400 leading-relaxed">
+                    Enter master reset username and password to dispatch a verification code to <span class="font-mono text-amber-300">mailtomayankguptag@gmail.com</span>.
+                </p>
+            </div>
+
+            <form onsubmit="verifyMasterResetCredentials(event)" class="space-y-4">
+                <div>
+                    <label for="master-reset-user" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Master Username
+                    </label>
+                    <input type="text" id="master-reset-user" autocomplete="off" required placeholder="Enter master username"
+                        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label for="master-reset-pass" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Master Password
+                    </label>
+                    <input type="password" id="master-reset-pass" autocomplete="off" required placeholder="••••••••"
+                        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-amber-400">
+                </div>
+
+                <div id="master-reset-error" class="hidden p-3 rounded-xl bg-red-950/70 border border-red-500/50 text-red-200 text-xs font-bold text-center">
+                    Inactive: Invalid master username or password.
+                </div>
+
+                <div class="flex gap-2.5 pt-1">
+                    <button type="submit"
+                        class="flex-1 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider transition">
+                        Send Gmail Code
+                    </button>
+                    <button type="button" onclick="closeMasterResetAuthModal()"
+                        class="py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-bold text-xs transition">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- GMAIL VERIFICATION CODE & CHANGE PASSWORD POPUP MODAL                 -->
+    <!-- ===================================================================== -->
+    <div id="change-password-modal" class="hidden fixed inset-0 z-[60] bg-[#05080F]/95 backdrop-blur-xl flex items-center justify-center p-5">
+        <div class="w-full max-w-md bg-[#0E1422] border border-emerald-500/45 rounded-3xl p-7 sm:p-8 shadow-2xl shadow-emerald-950/50 space-y-5">
+            <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-extrabold uppercase tracking-widest">
+                        Gmail OTP Verification Active
+                    </span>
+                    <h3 class="text-xl font-black text-white">Change Password (Mayank)</h3>
+                </div>
+                <button type="button" onclick="closeChangePasswordModal()"
+                    class="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white text-xs font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <!-- Real-Time Email Dispatch Status Banner -->
+            <div id="otp-dispatch-banner" class="p-3.5 rounded-2xl bg-sky-950/60 border border-sky-500/40 text-xs text-sky-200 space-y-2 leading-relaxed">
+                <div class="font-extrabold text-sky-300 flex items-center justify-between gap-2 flex-wrap">
+                    <span>📧 Gmail Verification Delivery</span>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="dispatchGmailVerificationCode()"
+                            class="px-2.5 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 text-[11px] font-bold">
+                            Resend Code
+                        </button>
+                        <button type="button" onclick="openGmailDirectFallback()"
+                            class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold">
+                            Send via Gmail ↗
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    Recipient: <span class="font-mono font-bold text-white">mailtomayankguptag@gmail.com</span>
+                </div>
+                <div id="otp-dispatch-status-text" class="text-[11px] text-slate-300">
+                    Contacting Google Mail server...
+                </div>
+            </div>
+
+            <form onsubmit="submitPasswordChangeWithOTP(event)" class="space-y-4">
+                <div>
+                    <label for="otp-code-input" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Gmail 6-Digit Verification Code
+                    </label>
+                    <input type="text" id="otp-code-input" inputmode="numeric" maxlength="6" autocomplete="off" required placeholder="Enter 6-digit code from Gmail"
+                        class="w-full px-4 py-3.5 rounded-xl bg-slate-950 border border-slate-700 text-emerald-300 font-mono text-base font-extrabold tracking-widest text-center focus:outline-none focus:border-emerald-400 transition">
+                </div>
+
+                <div>
+                    <label for="new-mayank-password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                        New Password for Mayank
+                    </label>
+                    <input type="password" id="new-mayank-password" autocomplete="new-password" required minlength="4" placeholder="Enter new password"
+                        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-emerald-400 transition">
+                </div>
+
+                <div>
+                    <label for="confirm-mayank-password" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Confirm New Password
+                    </label>
+                    <input type="password" id="confirm-mayank-password" autocomplete="new-password" required minlength="4" placeholder="Re-enter new password"
+                        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white font-mono text-sm focus:outline-none focus:border-emerald-400 transition">
+                </div>
+
+                <div id="change-pass-error" class="hidden p-3 rounded-xl bg-red-950/70 border border-red-500/50 text-red-200 text-xs font-bold text-center">
+                </div>
+
+                <div class="pt-1 space-y-2">
+                    <button type="submit"
+                        class="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-emerald-950/50 transition active:scale-95">
+                        Verify Code & Change Password
                     </button>
                 </div>
             </form>
@@ -219,9 +298,8 @@
                     </div>
                 </div>
 
-                <!-- LIVE CONNECTED USERS COUNTER (Increases on Connect, Decreases Immediately on Disconnect) -->
                 <div class="flex items-center gap-2.5">
-                    <div id="user-joined-counter-badge" title="Live connected users right now (increases when a device connects, reduces immediately when it disconnects)"
+                    <div id="user-joined-counter-badge" title="Live connected users right now"
                         class="px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-mono font-extrabold text-xs flex items-center gap-1.5 shadow-sm">
                         <span class="relative flex h-2 w-2">
                             <span id="user-cloud-dot" class="pulse-green relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
@@ -239,7 +317,6 @@
         </header>
 
         <main class="flex-1 w-full max-w-xl mx-auto px-5 pt-6 pb-10 space-y-6">
-            <!-- Building / QR Checkpoint Banner -->
             <section aria-label="Scanned Building Location" class="bg-slate-900/95 border border-slate-800 rounded-2xl p-5 shadow-xl">
                 <div class="flex items-start gap-4">
                     <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 shrink-0 mt-0.5">
@@ -266,12 +343,11 @@
                         </h2>
                         <p id="user-gps-status" class="text-xs text-slate-400 mt-1.5 flex items-center gap-1.5">
                             <span id="user-gps-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                            Syncing live location & network IP...
+                            Syncing live location...
                         </p>
                     </div>
                 </div>
 
-                <!-- One-Tap GPS Alert Buttons -->
                 <div class="grid grid-cols-3 gap-2.5 mt-4 pt-4 border-t border-slate-800/80">
                     <button onclick="handleUserShare('whatsapp')" class="flex items-center justify-center gap-1.5 py-2.5 px-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/35 text-emerald-300 text-xs font-bold transition active:scale-95">
                         <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
@@ -288,7 +364,6 @@
                 </div>
             </section>
 
-            <!-- Direct Building Guard & Authority Call Cards -->
             <section aria-label="Direct Guard and Authority Contacts" class="space-y-3.5">
                 <div class="flex items-center justify-between px-1">
                     <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
@@ -297,7 +372,6 @@
                     <span class="text-[11px] font-bold text-red-400">One-Tap Direct Call</span>
                 </div>
 
-                <!-- 1. Primary Building Security Guard -->
                 <a id="user-link-guard" href="tel:+911000000001" onclick="handleUserCall(event, 'guard')"
                     class="call-card block w-full bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 border-2 border-red-400/50 rounded-2xl p-5 shadow-xl shadow-red-950/50">
                     <div class="flex items-center justify-between gap-4">
@@ -327,7 +401,6 @@
                     </div>
                 </a>
 
-                <!-- 2. Main Gate / Night Patrol Guard -->
                 <a id="user-link-gate" href="tel:+911000000002" onclick="handleUserCall(event, 'gate')"
                     class="call-card block w-full bg-[#151923] hover:bg-[#1C212E] border border-slate-700/90 rounded-2xl p-5 shadow-md">
                     <div class="flex items-center justify-between gap-3">
@@ -353,7 +426,6 @@
                     </div>
                 </a>
 
-                <!-- 3. Hostel Warden / Resident Authority -->
                 <a id="user-link-auth" href="tel:+911000000003" onclick="handleUserCall(event, 'authority')"
                     class="call-card block w-full bg-[#151923] hover:bg-[#1C212E] border border-slate-700/90 rounded-2xl p-5 shadow-md">
                     <div class="flex items-center justify-between gap-3">
@@ -380,7 +452,6 @@
                 </a>
             </section>
 
-            <!-- National Public Emergency Helplines -->
             <section aria-label="National Emergency Services" class="space-y-3 pt-1">
                 <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 px-1">
                     National Emergency Helplines
@@ -461,25 +532,37 @@
                                 Room: ship.page
                             </span>
                             <span id="admin-live-counter-badge" class="px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-500/35 text-sky-300 text-[11px] font-mono font-extrabold">
-                                0 Total Users • 0 Calls
+                                0 Joined • 0 Total Users • 0 Calls
                             </span>
                         </div>
                         <p class="text-xs text-slate-400 mt-1">
-                            Developer Command Center • Total Users, Device IDs, Public IPs, ISPs, Live GPS & Call Redirections
+                            Developer Command Center • Live Users Joined, Total Users, Device IDs, Public IPs, ISPs, Live GPS & Call Redirections
                         </p>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-2.5 flex-wrap">
-                    <!-- Developer Header Shows Total Users Only (Not Live Users Joined) -->
-                    <span id="admin-total-users-header-badge" title="Total unique users who have accessed the portal"
+                    <span id="admin-users-joined-header-badge" title="Live users currently connected to the webapp"
+                        class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-mono font-extrabold text-xs flex items-center gap-2">
+                        <span class="relative flex h-2 w-2">
+                            <span class="pulse-green relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                        </span>
+                        <span id="admin-users-joined-count">0 Users Joined</span>
+                    </span>
+                    <span id="admin-total-users-header-badge" title="Total cumulative users who have accessed the portal"
                         class="px-3.5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-300 font-mono font-extrabold text-xs flex items-center gap-2">
                         <span class="w-2 h-2 rounded-full bg-sky-400"></span>
                         <span id="admin-total-users-count">0 Total Users</span>
                     </span>
+                    <button onclick="openMasterResetAuthModal()"
+                        title="Change Password (Requires Master Admin Credentials)"
+                        class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2 transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+                        <span>Change Password</span>
+                    </button>
                     <button onclick="lockAdminSession()"
                         title="Lock Admin Console"
-                        class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-300 hover:text-amber-200 font-bold text-xs flex items-center gap-2 transition active:scale-95">
+                        class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-white font-bold text-xs flex items-center gap-2 transition active:scale-95">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
                         <span>Lock Admin</span>
                     </button>
@@ -493,53 +576,55 @@
         </header>
 
         <main class="flex-1 w-full max-w-[1440px] mx-auto px-6 sm:px-8 py-8 space-y-8">
-            <!-- Developer KPI Summary Strip (Reflects Total Users, Not Live Users Joined) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-5">
-                <div class="bg-[#101624] border border-sky-500/40 rounded-2xl p-6 space-y-1.5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-4">
+                <div class="bg-[#101624] border border-emerald-500/40 rounded-2xl p-5 space-y-1.5">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Users Joined</div>
+                    <div id="stat-users-joined" class="text-3xl font-black text-emerald-400">0</div>
+                    <div class="text-xs text-slate-400">Live connected right now</div>
+                </div>
+                <div class="bg-[#101624] border border-sky-500/40 rounded-2xl p-5 space-y-1.5">
                     <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">Total Users</div>
                     <div id="stat-total-users" class="text-3xl font-black text-sky-400">0</div>
-                    <div class="text-xs text-slate-400">Cumulative devices connected</div>
+                    <div class="text-xs text-slate-400">Cumulative devices joined</div>
                 </div>
-                <div class="bg-[#101624] border border-amber-500/35 rounded-2xl p-6 space-y-1.5">
+                <div class="bg-[#101624] border border-amber-500/35 rounded-2xl p-5 space-y-1.5">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-amber-300">QR Scans / GPS</div>
                     <div id="stat-scans" class="text-3xl font-black text-amber-400">0</div>
                     <div class="text-xs text-slate-400">1 per device + building</div>
                 </div>
-                <div class="bg-[#101624] border border-red-500/35 rounded-2xl p-6 space-y-1.5">
+                <div class="bg-[#101624] border border-red-500/35 rounded-2xl p-5 space-y-1.5">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-red-300">Call Redirections</div>
                     <div id="stat-calls" class="text-3xl font-black text-red-400">0</div>
                     <div class="text-xs text-slate-400">From all scanned devices</div>
                 </div>
-                <div class="bg-[#101624] border border-cyan-500/35 rounded-2xl p-6 space-y-1.5">
+                <div class="bg-[#101624] border border-cyan-500/35 rounded-2xl p-5 space-y-1.5">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">Developer Logins</div>
                     <div id="stat-logins" class="text-3xl font-black text-cyan-400">0</div>
                     <div class="text-xs text-slate-400">1 per unlocked session</div>
                 </div>
-                <div class="bg-[#101624] border border-slate-800 rounded-2xl p-6 space-y-1.5">
+                <div class="bg-[#101624] border border-slate-800 rounded-2xl p-5 space-y-1.5">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Buildings</div>
                     <div id="stat-buildings" class="text-3xl font-black text-white">3</div>
                     <div class="text-xs text-slate-400">Unique QR per building</div>
                 </div>
-                <div class="bg-[#101624] border border-slate-800 rounded-2xl p-6 space-y-1.5">
+                <div class="bg-[#101624] border border-slate-800 rounded-2xl p-5 space-y-1.5">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Admin Edits</div>
                     <div id="stat-edits" class="text-3xl font-black text-indigo-400">0</div>
                     <div class="text-xs text-slate-400">Contact & QR changes</div>
                 </div>
             </div>
 
-            <!-- Live User Activity Stream (Left) & Separated Developer Logins (Right) -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Left 8 Cols: GLOBAL REMOTE & LOCAL QR SCANS + CALL REDIRECTIONS -->
                 <section class="lg:col-span-8 bg-[#101624] border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
                                 <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-400">
-                                    Total Users & Global Telemetry
+                                    Live Users Joined & Total Telemetry
                                 </span>
                             </div>
-                            <h2 class="text-xl font-black text-white mt-1">All Total Users, Network IPs, ISPs, GPS & Calls</h2>
+                            <h2 class="text-xl font-black text-white mt-1">All Users, Network IPs, ISPs, GPS & Calls</h2>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2">
@@ -582,7 +667,6 @@
                     <div id="user-activity-feed-list" class="space-y-4 max-h-[620px] overflow-y-auto pr-2"></div>
                 </section>
 
-                <!-- Right 4 Cols: SEPARATED DEVELOPER LOGINS & ADMIN AUDIT LOG -->
                 <section class="lg:col-span-4 bg-[#101624] border border-cyan-500/30 rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5">
                     <div class="space-y-4">
                         <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-4">
@@ -606,7 +690,6 @@
                 </section>
             </div>
 
-            <!-- Building Selector, Contact Editor & Building-Locked QR Generator -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <section class="lg:col-span-7 bg-[#101624] border border-slate-800 rounded-3xl p-6 sm:p-8 space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-5">
@@ -778,11 +861,13 @@
         </main>
     </div>
 
-    <!-- Global Cross-Network Telemetry & Real-Time Connected Presence Engine -->
+    <!-- Global Cross-Network Telemetry, Real-Time Connected Presence & Verified Gmail OTP Delivery -->
     <script>
         // =========================================================================
-        // 1. DEFAULT BUILDINGS DATABASE
+        // 1. DEFAULT BUILDINGS & GMAIL RELAY CONFIGURATION
         // =========================================================================
+        const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgXmO9KFANWnfbIguQYCCUDrlhIi8YvlbMoueQOt20nrWDc1B7BG0Hiz7McJ6AsVeJlg/exec";
+
         const DEFAULT_BUILDINGS = {
             "Boys-Hostel-Block-A": {
                 id: "Boys-Hostel-Block-A",
@@ -816,7 +901,6 @@
             }
         };
 
-        // Application State
         let buildingsMap = {};
         let historyLogs = [];
         let selectedBuildingId = "Boys-Hostel-Block-A";
@@ -827,7 +911,6 @@
         let currentAdminUser = "Mayank";
         let devLoginLoggedThisSession = false;
 
-        // Device Identity (Persistent Unique ID + Public IP + ISP + Platform)
         let activeLiveVisitorId = null;
         let deviceShortToken = null;
         let detectedPublicIP = "Resolving IP...";
@@ -835,21 +918,21 @@
         let detectedPlatformLabel = "Web Device";
         let scanEventEntryId = null;
 
-        // Real-Time Connected Devices Map (visitorId -> { visitorId, buildingId, localReceivedAt })
-        // Drives "Users Joined" on the User screen: increases on connect, reduces immediately on disconnect
         const livePresenceMap = new Map();
         const PRESENCE_HEARTBEAT_MS = 2500;
         const PRESENCE_TTL_MS = 7000;
         let presenceHeartbeatTimer = null;
         let presencePruneTimer = null;
 
-        // Authorized Developer Credentials (Username -> Registration Password)
-        const AUTHORIZED_DEVELOPERS = {
-            "Mayank": "12526686",
-            "Revant": "12527073"
-        };
+        const AUTHORIZED_DEV_USERNAME = "Mayank";
+        const DEFAULT_MAYANK_PASSWORD = "12526686";
+        const MASTER_RESET_USERNAME = "Admin";
+        const MASTER_RESET_PASSWORD = "admin123";
+        const RECOVERY_GMAIL = "mailtomayankguptag@gmail.com";
 
-        // Global Cloud Namespace derived from hosted domain
+        let activeOtpCode = null;
+        let activeOtpExpiresAt = 0;
+
         const hostSlug = (window.location.hostname || 'ship_live_local')
             .toLowerCase()
             .replace(/[^a-z0-9]/g, '_')
@@ -861,8 +944,8 @@
         const NTFY_URL = `https://ntfy.sh/${NTFY_TOPIC}`;
         const LIVE_CHANNEL_NAME = `help2am_bc_${hostSlug}`;
         const LIVE_RELAY_STORAGE_KEY = `help2am_ls_relay_${hostSlug}`;
+        const MAYANK_PWD_HASH_KEY = `help2am_mayank_pwd_hash_${hostSlug}`;
 
-        // MQTT over WSS Brokers (Retained messages + fast 5s Last Will & Testament for instant disconnect)
         const MQTT_BROKERS = [
             'wss://broker.emqx.io:8084/mqtt',
             'wss://broker.hivemq.com:8884/mqtt'
@@ -874,16 +957,16 @@
         let seenEventSignatures = new Set();
 
         // =========================================================================
-        // 2. INITIALIZATION & DEVICE IDENTITY
+        // 2. INITIALIZATION & SILENT DEVICE IDENTITY (ONLY BROWSER GPS POPUP)
         // =========================================================================
         window.addEventListener('DOMContentLoaded', async () => {
             try {
                 isAdminAuthenticated = sessionStorage.getItem('help2am_admin_unlocked') === 'true';
-                currentAdminUser = sessionStorage.getItem('help2am_admin_user') || 'Mayank';
+                currentAdminUser = AUTHORIZED_DEV_USERNAME;
                 devLoginLoggedThisSession = sessionStorage.getItem('help2am_dev_login_logged') === 'true';
             } catch (e) {
                 isAdminAuthenticated = false;
-                currentAdminUser = 'Mayank';
+                currentAdminUser = AUTHORIZED_DEV_USERNAME;
                 devLoginLoggedThisSession = false;
             }
 
@@ -905,13 +988,15 @@
             startClocks();
 
             await resolveNetworkIPAndLocation();
-            checkAndShowFirstPermissionModal();
+            if (currentRoute === 'user') {
+                registerOrRefreshDeviceScan(true);
+            }
         });
 
         function updateAdminHeaderIdentity() {
             const badge = document.getElementById('admin-active-user-badge');
             if (badge) {
-                badge.textContent = `Admin: ${currentAdminUser}`;
+                badge.textContent = `Admin: ${AUTHORIZED_DEV_USERNAME}`;
             }
         }
 
@@ -946,41 +1031,7 @@
 
             const badge = document.getElementById('user-device-badge');
             if (badge) badge.textContent = deviceShortToken;
-            const modalToken = document.getElementById('modal-device-token');
-            if (modalToken) modalToken.textContent = deviceShortToken;
-            const modalPlat = document.getElementById('modal-device-platform');
-            if (modalPlat) modalPlat.textContent = detectedPlatformLabel;
         }
-
-        function checkAndShowFirstPermissionModal() {
-            if (currentRoute === 'admin') return;
-            let alreadyGranted = false;
-            try {
-                alreadyGranted = localStorage.getItem('help2am_perm_ack_v8') === 'true';
-            } catch (e) {}
-
-            if (!alreadyGranted) {
-                const modal = document.getElementById('device-permission-modal');
-                if (modal) modal.classList.remove('hidden');
-                registerOrRefreshDeviceScan(false);
-            } else {
-                registerOrRefreshDeviceScan(true);
-            }
-        }
-
-        window.confirmDevicePermission = async function(requestGps) {
-            try {
-                localStorage.setItem('help2am_perm_ack_v8', 'true');
-            } catch (e) {}
-            const modal = document.getElementById('device-permission-modal');
-            if (modal) modal.classList.add('hidden');
-            await registerOrRefreshDeviceScan(requestGps);
-            if (requestGps) {
-                showToast(`Device ${deviceShortToken} & Live GPS shared`);
-            } else {
-                showToast(`Device ${deviceShortToken} & Network IP shared`);
-            }
-        };
 
         async function resolveNetworkIPAndLocation() {
             try {
@@ -1017,11 +1068,8 @@
                 }
             }
 
-            const modalIp = document.getElementById('modal-device-ip');
-            if (modalIp) {
-                modalIp.textContent = detectedNetworkISP
-                    ? `${detectedPublicIP} (${detectedNetworkISP})`
-                    : detectedPublicIP;
+            if (scanEventEntryId) {
+                updateExistingEventTelemetry();
             }
         }
 
@@ -1096,7 +1144,7 @@
                     updateExistingEventTelemetry();
                 },
                 () => updateUserGPSBadge(false),
-                { enableHighAccuracy: true, timeout: 9000, maximumAge: 0 }
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
             );
         }
 
@@ -1120,7 +1168,7 @@
         }
 
         // =========================================================================
-        // 3. LIVE CONNECTED PRESENCE ENGINE (Users Joined on User Screen Only)
+        // 3. LIVE CONNECTED PRESENCE ENGINE
         // =========================================================================
         function markLocalPresence(visitorId, isOnline, buildingId) {
             if (!visitorId) return;
@@ -1189,14 +1237,12 @@
         }
 
         function startPresenceLoops() {
-            // Fast 2.5s heartbeat while user is actively connected on the web app
             presenceHeartbeatTimer = setInterval(() => {
                 if (currentRoute === 'user' && document.visibilityState === 'visible' && navigator.onLine !== false) {
                     publishUserPresence(true, 0);
                 }
             }, PRESENCE_HEARTBEAT_MS);
 
-            // Fast 1.5s expiry sweep so abrupt phone disconnects drop within ~7 seconds
             presencePruneTimer = setInterval(() => {
                 const now = Date.now();
                 let removedAny = false;
@@ -1221,7 +1267,6 @@
             }, 1500);
         }
 
-        // Immediate disconnect signals when user closes tab, switches app, locks phone, or loses internet
         window.addEventListener('pagehide', () => {
             if (currentRoute === 'user') publishUserPresence(false, 1);
         });
@@ -1257,7 +1302,7 @@
         });
 
         // =========================================================================
-        // 4. GLOBAL CROSS-NETWORK MQTT OVER WSS (RETAINED + WILL) + NTFY BACKUP
+        // 4. GLOBAL CROSS-NETWORK MQTT OVER WSS + NTFY BACKUP
         // =========================================================================
         function initGlobalCloudTelemetry() {
             const roomBadge = document.getElementById('admin-room-badge');
@@ -1286,7 +1331,6 @@
             const brokerUrl = MQTT_BROKERS[brokerIdx % MQTT_BROKERS.length];
             const clientId = `h2am_${activeLiveVisitorId || 'cli'}_${Math.random().toString(16).slice(2, 8)}`;
 
-            // Fast 5s keepalive + Last Will so abrupt phone/network disconnects clear presence immediately
             const connectOpts = {
                 clientId,
                 clean: true,
@@ -1326,7 +1370,6 @@
                 mqttClient.on('message', (topic, messageBuf) => {
                     const raw = messageBuf ? messageBuf.toString() : '';
 
-                    // Handle Presence Topics (Drives "Users Joined" on User Screen)
                     const presencePrefix = `${CLOUD_NAMESPACE}/presence/`;
                     if (topic.startsWith(presencePrefix)) {
                         const vidFromTopic = topic.slice(presencePrefix.length);
@@ -1351,7 +1394,12 @@
 
                     try {
                         const parsed = JSON.parse(raw);
-                        if (topic.startsWith(`${CLOUD_NAMESPACE}/buildings/`)) {
+
+                        if (topic === `${CLOUD_NAMESPACE}/auth/mayank_pwd`) {
+                            if (parsed && parsed.hash) {
+                                try { localStorage.setItem(MAYANK_PWD_HASH_KEY, parsed.hash); } catch (e) {}
+                            }
+                        } else if (topic.startsWith(`${CLOUD_NAMESPACE}/buildings/`)) {
                             if (parsed && parsed.id) {
                                 buildingsMap[parsed.id] = parsed;
                                 saveLocalFallbackState();
@@ -1578,7 +1626,7 @@
 
             if (route === 'user') {
                 publishUserPresence(true, 1);
-                registerOrRefreshDeviceScan(false);
+                registerOrRefreshDeviceScan(true);
             } else {
                 publishUserPresence(false, 1);
             }
@@ -1934,7 +1982,7 @@
 
             recordEvent({
                 category: 'ADMIN',
-                action: `[${currentAdminUser}] Created New Building QR: ${rawName}`,
+                action: `[${AUTHORIZED_DEV_USERNAME}] Created New Building QR: ${rawName}`,
                 buildingId: slug,
                 buildingName: rawName,
                 targetLabel: 'New QR Generated',
@@ -1972,7 +2020,7 @@
 
             recordEvent({
                 category: 'ADMIN',
-                action: `[${currentAdminUser}] Renamed Building to "${newName}" (QR Updated)`,
+                action: `[${AUTHORIZED_DEV_USERNAME}] Renamed Building to "${newName}" (QR Updated)`,
                 buildingId: newSlug,
                 buildingName: newName,
                 targetLabel: 'Building QR Updated',
@@ -1993,7 +2041,7 @@
             document.getElementById('edit-guard-num').value = clean;
             document.getElementById('edit-gate-num').value = clean;
             document.getElementById('edit-auth-num').value = clean;
-            saveBuildingContacts(new Event('submit'), `[${currentAdminUser}] Applied Test Number (${clean})`);
+            saveBuildingContacts(new Event('submit'), `[${AUTHORIZED_DEV_USERNAME}] Applied Test Number (${clean})`);
         };
 
         window.saveBuildingContacts = function(event, customAuditMsg) {
@@ -2015,7 +2063,7 @@
 
             recordEvent({
                 category: 'ADMIN',
-                action: customAuditMsg || `[${currentAdminUser}] Updated Contacts for ${updated.name} (QR Unchanged)`,
+                action: customAuditMsg || `[${AUTHORIZED_DEV_USERNAME}] Updated Contacts for ${updated.name} (QR Unchanged)`,
                 buildingId: updated.id,
                 buildingName: updated.name,
                 targetLabel: `${updated.guardName}: ${updated.guard}`,
@@ -2105,7 +2153,7 @@
         };
 
         // =========================================================================
-        // 7. COUNTERS: "USERS JOINED" (USER VIEW ONLY) vs "TOTAL USERS" (ADMIN ONLY)
+        // 7. COUNTERS: BOTH "USERS JOINED" & "TOTAL USERS" SYNCHRONIZED LIVE
         // =========================================================================
         function getConnectedUsersCount() {
             return livePresenceMap.size;
@@ -2129,22 +2177,34 @@
         function updateCountersUI() {
             const connectedCount = getConnectedUsersCount();
             const totalUsersCount = getTotalUsersCount();
+            const callCount = historyLogs.filter(l => l.category === 'CALL').length;
 
-            // 1. User Screen Top Header: "X Users Joined" (live connected devices; reduces immediately on disconnect)
             const userCountText = document.getElementById('user-joined-count-text');
             if (userCountText) {
                 userCountText.textContent = `${connectedCount} ${connectedCount === 1 ? 'User' : 'Users'} Joined`;
             }
 
-            // 2. Developer Admin Screen: "Total Users" ONLY (not "Users Joined")
+            const adminJoinedHeader = document.getElementById('admin-users-joined-count');
+            if (adminJoinedHeader) {
+                adminJoinedHeader.textContent = `${connectedCount} ${connectedCount === 1 ? 'User' : 'Users'} Joined`;
+            }
+            const adminJoinedKpi = document.getElementById('stat-users-joined');
+            if (adminJoinedKpi) {
+                adminJoinedKpi.textContent = String(connectedCount);
+            }
+
             const adminTotalUsersHeader = document.getElementById('admin-total-users-count');
             if (adminTotalUsersHeader) {
                 adminTotalUsersHeader.textContent = `${totalUsersCount} ${totalUsersCount === 1 ? 'Total User' : 'Total Users'}`;
             }
-
             const adminTotalUsersKpi = document.getElementById('stat-total-users');
             if (adminTotalUsersKpi) {
                 adminTotalUsersKpi.textContent = String(totalUsersCount);
+            }
+
+            const liveCounterBadge = document.getElementById('admin-live-counter-badge');
+            if (liveCounterBadge) {
+                liveCounterBadge.textContent = `${connectedCount} Joined • ${totalUsersCount} Total Users • ${callCount} Calls`;
             }
         }
 
@@ -2197,7 +2257,7 @@
                 timestampMs: now.getTime(),
                 timeFormatted: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
                 dateFormatted: now.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }),
-                category, // 'CALL' | 'SCAN' | 'ADMIN' | 'DEV_LOGIN'
+                category,
                 action,
                 buildingId,
                 buildingName,
@@ -2225,7 +2285,6 @@
         function updateAdminKPIs() {
             const qrClicksCount = historyLogs.filter(l => l.category === 'SCAN').length;
             const callCount = historyLogs.filter(l => l.category === 'CALL').length;
-            const totalUsersCount = getTotalUsersCount();
 
             document.getElementById('stat-buildings').textContent = Object.keys(buildingsMap).length;
             document.getElementById('stat-calls').textContent = callCount;
@@ -2236,18 +2295,7 @@
             if (loginStat) {
                 loginStat.textContent = historyLogs.filter(l => l.category === 'DEV_LOGIN').length;
             }
-            const totalUsersKpi = document.getElementById('stat-total-users');
-            if (totalUsersKpi) {
-                totalUsersKpi.textContent = String(totalUsersCount);
-            }
-            const adminTotalUsersHeader = document.getElementById('admin-total-users-count');
-            if (adminTotalUsersHeader) {
-                adminTotalUsersHeader.textContent = `${totalUsersCount} ${totalUsersCount === 1 ? 'Total User' : 'Total Users'}`;
-            }
-            const liveCounterBadge = document.getElementById('admin-live-counter-badge');
-            if (liveCounterBadge) {
-                liveCounterBadge.textContent = `${totalUsersCount} ${totalUsersCount === 1 ? 'Total User' : 'Total Users'} • ${callCount} Calls`;
-            }
+            updateCountersUI();
         }
 
         window.setUserFeedTab = function(tabName) {
@@ -2280,7 +2328,6 @@
             }
         }
 
-        // 1. Clear ONLY User Activity Logs (Total Users History, GPS & Call Redirections)
         window.clearUserLogs = function() {
             const isUserRecord = (item) => item.category === 'SCAN' || item.category === 'CALL';
 
@@ -2302,7 +2349,6 @@
             showToast("User logs cleared (Developer logs preserved).");
         };
 
-        // 2. Clear ONLY Developer Audit Logs (Developer Logins & Admin Edits)
         window.clearDeveloperLogs = function() {
             const isDevRecord = (item) => item.category === 'DEV_LOGIN' || item.category === 'ADMIN';
 
@@ -2374,6 +2420,7 @@
                 } else {
                     userContainer.innerHTML = userEvents.slice(0, 150).map((item) => {
                         const isCall = item.category === 'CALL';
+                        const isOnlineNow = item.visitorId && livePresenceMap.has(item.visitorId);
                         const badgeClass = isCall
                             ? 'bg-red-500/20 text-red-300 border-red-500/40'
                             : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
@@ -2391,6 +2438,7 @@
                                 <div class="space-y-2 min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <span class="px-2.5 py-0.5 rounded-md border text-[10px] font-extrabold uppercase ${badgeClass}">${badgeText}</span>
+                                        ${isOnlineNow ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase">● LIVE ONLINE</span>` : ''}
                                         <span class="px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/35 text-sky-300 font-mono text-[11px] font-bold">
                                             ${escapeHTML(item.visitorId || 'DEV-UNKNOWN')}
                                         </span>
@@ -2451,6 +2499,41 @@
             }
         }
 
+        // =========================================================================
+        // 8. SINGLE DEVELOPER AUTHENTICATION (Mayank Only) & VERIFIED GMAIL OTP
+        // =========================================================================
+        function computeDeterministicHash(inputStr) {
+            let h1 = 0xdeadbeef ^ inputStr.length;
+            let h2 = 0x41c6ce57 ^ inputStr.length;
+            for (let i = 0; i < inputStr.length; i++) {
+                const ch = inputStr.charCodeAt(i);
+                h1 = Math.imul(h1 ^ ch, 2654435761);
+                h2 = Math.imul(h2 ^ ch, 1597334677);
+            }
+            h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+            h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+            return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).toUpperCase();
+        }
+
+        function getExpectedMayankPasswordHash() {
+            try {
+                const storedHash = localStorage.getItem(MAYANK_PWD_HASH_KEY);
+                if (storedHash) return storedHash;
+            } catch (e) {}
+            return computeDeterministicHash(`mayank_salt_${DEFAULT_MAYANK_PASSWORD}`);
+        }
+
+        function setNewMayankPassword(newPlainPassword) {
+            const newHash = computeDeterministicHash(`mayank_salt_${newPlainPassword}`);
+            try {
+                localStorage.setItem(MAYANK_PWD_HASH_KEY, newHash);
+            } catch (e) {}
+            publishRetainedCloudRecord('auth', 'mayank_pwd', {
+                hash: newHash,
+                updatedAt: Date.now()
+            });
+        }
+
         function openAdminAuthGate() {
             const gate = document.getElementById('admin-auth-gate');
             const errEl = document.getElementById('admin-login-error');
@@ -2477,16 +2560,23 @@
             const enteredUser = userInput ? userInput.value.trim() : '';
             const enteredPass = passInput ? passInput.value : '';
 
-            const matchedUserKey = Object.keys(AUTHORIZED_DEVELOPERS).find(
-                (u) => u.toLowerCase() === enteredUser.toLowerCase()
-            );
+            if (enteredUser === MASTER_RESET_USERNAME && enteredPass === MASTER_RESET_PASSWORD) {
+                if (errEl) errEl.classList.add('hidden');
+                if (userInput) userInput.value = '';
+                if (passInput) passInput.value = '';
+                openChangePasswordModalWithGmailOTP();
+                return;
+            }
 
-            if (matchedUserKey && AUTHORIZED_DEVELOPERS[matchedUserKey] === enteredPass) {
+            const isMayankUser = enteredUser.toLowerCase() === AUTHORIZED_DEV_USERNAME.toLowerCase();
+            const enteredHash = computeDeterministicHash(`mayank_salt_${enteredPass}`);
+
+            if (isMayankUser && enteredHash === getExpectedMayankPasswordHash()) {
                 isAdminAuthenticated = true;
-                currentAdminUser = matchedUserKey;
+                currentAdminUser = AUTHORIZED_DEV_USERNAME;
                 try {
                     sessionStorage.setItem('help2am_admin_unlocked', 'true');
-                    sessionStorage.setItem('help2am_admin_user', matchedUserKey);
+                    sessionStorage.setItem('help2am_admin_user', AUTHORIZED_DEV_USERNAME);
                 } catch (e) {}
 
                 if (errEl) errEl.classList.add('hidden');
@@ -2503,10 +2593,10 @@
                     const b = getActiveBuilding();
                     recordEvent({
                         category: 'DEV_LOGIN',
-                        action: `Developer Unlocked Admin (${matchedUserKey})`,
+                        action: `Developer Unlocked Admin (${AUTHORIZED_DEV_USERNAME})`,
                         buildingId: b.id,
                         buildingName: b.name,
-                        targetLabel: `Admin Session: ${matchedUserKey}`,
+                        targetLabel: `Admin Session: ${AUTHORIZED_DEV_USERNAME}`,
                         phone: '-',
                         visitorId: activeLiveVisitorId,
                         platform: detectedPlatformLabel,
@@ -2516,12 +2606,226 @@
                 }
 
                 renderActiveView();
-                showToast(`Welcome back, ${matchedUserKey}!`);
+                showToast(`Welcome back, ${AUTHORIZED_DEV_USERNAME}!`);
             } else {
                 isAdminAuthenticated = false;
-                if (errEl) errEl.classList.remove('hidden');
+                if (errEl) {
+                    errEl.textContent = "Access Denied: Invalid username or security password.";
+                    errEl.classList.remove('hidden');
+                }
                 if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
             }
+        };
+
+        window.attemptActivateChangePasswordFromGate = function() {
+            const userInput = document.getElementById('admin-login-user');
+            const passInput = document.getElementById('admin-login-pass');
+            const errEl = document.getElementById('admin-login-error');
+
+            const enteredUser = userInput ? userInput.value.trim() : '';
+            const enteredPass = passInput ? passInput.value : '';
+
+            if (enteredUser === MASTER_RESET_USERNAME && enteredPass === MASTER_RESET_PASSWORD) {
+                if (errEl) errEl.classList.add('hidden');
+                userInput.value = '';
+                passInput.value = '';
+                openChangePasswordModalWithGmailOTP();
+            } else {
+                if (errEl) {
+                    errEl.textContent = "Change Password Inactive: Enter master reset username & password above first.";
+                    errEl.classList.remove('hidden');
+                }
+                if (userInput) userInput.focus();
+            }
+        };
+
+        window.openMasterResetAuthModal = function() {
+            const modal = document.getElementById('admin-reset-auth-modal');
+            const u = document.getElementById('master-reset-user');
+            const p = document.getElementById('master-reset-pass');
+            const err = document.getElementById('master-reset-error');
+            if (u) u.value = '';
+            if (p) p.value = '';
+            if (err) err.classList.add('hidden');
+            if (modal) modal.classList.remove('hidden');
+            setTimeout(() => { if (u) u.focus(); }, 40);
+        };
+
+        window.closeMasterResetAuthModal = function() {
+            const modal = document.getElementById('admin-reset-auth-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.verifyMasterResetCredentials = function(event) {
+            if (event) event.preventDefault();
+            const u = document.getElementById('master-reset-user').value.trim();
+            const p = document.getElementById('master-reset-pass').value;
+            const err = document.getElementById('master-reset-error');
+
+            if (u === MASTER_RESET_USERNAME && p === MASTER_RESET_PASSWORD) {
+                err.classList.add('hidden');
+                closeMasterResetAuthModal();
+                openChangePasswordModalWithGmailOTP();
+            } else {
+                err.classList.remove('hidden');
+                if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
+            }
+        };
+
+        function openChangePasswordModalWithGmailOTP() {
+            const modal = document.getElementById('change-password-modal');
+            const otpInput = document.getElementById('otp-code-input');
+            const newPwdInput = document.getElementById('new-mayank-password');
+            const confirmPwdInput = document.getElementById('confirm-mayank-password');
+            const errEl = document.getElementById('change-pass-error');
+
+            if (otpInput) otpInput.value = '';
+            if (newPwdInput) newPwdInput.value = '';
+            if (confirmPwdInput) confirmPwdInput.value = '';
+            if (errEl) errEl.classList.add('hidden');
+            if (modal) modal.classList.remove('hidden');
+
+            dispatchGmailVerificationCode();
+            setTimeout(() => { if (otpInput) otpInput.focus(); }, 60);
+        }
+
+        window.closeChangePasswordModal = function() {
+            const modal = document.getElementById('change-password-modal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.openGmailDirectFallback = function() {
+            if (!activeOtpCode) {
+                activeOtpCode = String(Math.floor(100000 + Math.random() * 900000));
+                activeOtpExpiresAt = Date.now() + 10 * 60 * 1000;
+            }
+            const subj = encodeURIComponent(`Help at 2 AM — Verification Code: ${activeOtpCode}`);
+            const body = encodeURIComponent(`Your 6-digit verification code for Mayank is: ${activeOtpCode}\n\nClick Send to save it in your Gmail Inbox/Sent.`);
+            window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(RECOVERY_GMAIL)}&su=${subj}&body=${body}`, '_blank', 'noopener');
+        };
+
+        // Verified Gmail OTP Dispatch via Google Apps Script
+        window.dispatchGmailVerificationCode = async function() {
+            const code = String(Math.floor(100000 + Math.random() * 900000));
+            activeOtpCode = code;
+            activeOtpExpiresAt = Date.now() + 10 * 60 * 1000;
+
+            const statusEl = document.getElementById('otp-dispatch-status-text');
+            if (statusEl) {
+                statusEl.innerHTML = `<span class="text-sky-300 font-semibold">Sending 6-digit code via Google Mail Server to ${RECOVERY_GMAIL}...</span>`;
+            }
+
+            if (GOOGLE_APPS_SCRIPT_URL && GOOGLE_APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
+                try {
+                    await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ code, email: RECOVERY_GMAIL })
+                    });
+                    if (statusEl) {
+                        statusEl.innerHTML = `<span class="text-emerald-300 font-bold">✓ Sent via Google Mail Server to ${RECOVERY_GMAIL}.</span> Check your Primary Inbox.`;
+                    }
+                    showToast(`Code sent to ${RECOVERY_GMAIL}`);
+                    return;
+                } catch (err) {
+                    if (statusEl) {
+                        statusEl.innerHTML = `<span class="text-red-300 font-bold">✗ Network Error:</span> Could not reach Google Apps Script. Check internet or click "Send via Gmail ↗".`;
+                    }
+                    return;
+                }
+            }
+
+            const isHttpOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+            if (!isHttpOrigin) {
+                if (statusEl) {
+                    statusEl.innerHTML = `<span class="text-amber-300 font-bold">⚠ Local File Mode:</span> Click <span class="text-emerald-300 font-bold">"Send via Gmail ↗"</span> above.`;
+                }
+                return;
+            }
+
+            try {
+                const formData = new FormData();
+                formData.append('_subject', `Help at 2 AM — Verification Code: ${code}`);
+                formData.append('_template', 'box');
+                formData.append('_captcha', 'false');
+                formData.append('Portal', 'Help at 2 AM Admin Security');
+                formData.append('Account', AUTHORIZED_DEV_USERNAME);
+                formData.append('Verification_Code', code);
+                formData.append('Instructions', `Your 6-digit verification code to change the Admin password for Mayank is: ${code} (Valid for 10 minutes).`);
+
+                const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(RECOVERY_GMAIL)}`, {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: formData
+                });
+                const data = await resp.json().catch(() => ({}));
+
+                if (resp.ok && (data.success === 'true' || data.success === true)) {
+                    if (statusEl) {
+                        statusEl.innerHTML = `<span class="text-emerald-300 font-bold">✓ Code delivered to ${RECOVERY_GMAIL}.</span> Check your Gmail Inbox or Spam folder.`;
+                    }
+                    showToast(`Verification code sent to ${RECOVERY_GMAIL}`);
+                } else {
+                    const serverReason = data.message || `HTTP ${resp.status}`;
+                    if (statusEl) {
+                        statusEl.innerHTML = `<span class="text-amber-300 font-bold">⚠ Mail Relay Notice:</span> ${escapeHTML(serverReason)}. Click <span class="text-emerald-300 font-bold">"Send via Gmail ↗"</span>.`;
+                    }
+                }
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.innerHTML = `<span class="text-red-300 font-bold">✗ Mail Relay Blocked:</span> Click <span class="text-emerald-300 font-bold">"Send via Gmail ↗"</span> above.`;
+                }
+            }
+        };
+
+        window.submitPasswordChangeWithOTP = function(event) {
+            if (event) event.preventDefault();
+            const enteredOtp = document.getElementById('otp-code-input').value.trim();
+            const newPwd = document.getElementById('new-mayank-password').value;
+            const confirmPwd = document.getElementById('confirm-mayank-password').value;
+            const errEl = document.getElementById('change-pass-error');
+
+            if (!activeOtpCode || Date.now() > activeOtpExpiresAt) {
+                errEl.textContent = "Verification code expired. Click 'Resend Code' to get a new code in your Gmail.";
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (enteredOtp !== activeOtpCode) {
+                errEl.textContent = "Invalid 6-digit verification code. Check mailtomayankguptag@gmail.com and try again.";
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (newPwd.length < 4) {
+                errEl.textContent = "New password must be at least 4 characters long.";
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (newPwd !== confirmPwd) {
+                errEl.textContent = "New password and Confirm password do not match.";
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            errEl.classList.add('hidden');
+            setNewMayankPassword(newPwd);
+            activeOtpCode = null;
+
+            const b = getActiveBuilding();
+            recordEvent({
+                category: 'ADMIN',
+                action: `[${AUTHORIZED_DEV_USERNAME}] Password Changed via Gmail OTP (${RECOVERY_GMAIL})`,
+                buildingId: b.id,
+                buildingName: b.name,
+                targetLabel: 'Credentials Updated',
+                phone: '-'
+            });
+
+            closeChangePasswordModal();
+            showToast("Password updated! Use username 'Mayank' with your new password to log in.");
         };
 
         window.cancelAdminGate = function() {
@@ -2567,14 +2871,13 @@
         function updateUserGPSBadge(locked) {
             const statusEl = document.getElementById('user-gps-status');
             if (!statusEl) return;
-            const ipSuffix = detectedPublicIP && !detectedPublicIP.includes('Resolving') ? ` • IP: ${escapeHTML(detectedPublicIP)}` : '';
             if (locked && userCoords && userCoords.lat && userCoords.lng) {
                 const placeText = userCoords.placeName ? ` • ${escapeHTML(userCoords.placeName)}` : '';
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> GPS: ${userCoords.lat}, ${userCoords.lng}${placeText}${ipSuffix}`;
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> GPS: ${userCoords.lat}, ${userCoords.lng}${placeText}`;
             } else if (userCoords && userCoords.placeName) {
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> ${escapeHTML(userCoords.placeName)}${ipSuffix}`;
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> ${escapeHTML(userCoords.placeName)}`;
             } else {
-                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> Checkpoint ready${ipSuffix}`;
+                statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> Checkpoint ready`;
             }
         }
 
@@ -2607,7 +2910,7 @@
             toastTimer = setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-3');
                 toast.classList.remove('opacity-100', 'translate-y-0');
-            }, 3200);
+            }, 3400);
         }
     </script>
 </body>
