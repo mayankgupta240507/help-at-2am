@@ -714,7 +714,7 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" onclick="recoverLegacyBrowserData(true)"
-                                title="Scan local browser cache for previous v8 buildings and upload to cloud"
+                                title="Recover previous buildings & all historical user/dev logs from browser cache and sync to Google Sheet"
                                 class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-bold text-xs transition">
                                 Recover Cache
                             </button>
@@ -1061,13 +1061,11 @@
                     buildingsMap = data.buildings;
                     saveLocalFallbackState();
                 } else if (isInitialBoot) {
-                    // First boot: seed Google Cloud & auto-create the Google Sheet database
                     await postToGoogleCloud({
                         action: "saveBuildings",
                         buildings: buildingsMap,
                         config: appConfig
                     });
-                    // Fetch once more to grab the newly created Google Sheet URL
                     setTimeout(() => fetchStateFromGoogleCloud(false), 1200);
                 }
 
@@ -1162,7 +1160,7 @@
         };
 
         // =========================================================================
-        // 3. INITIALIZATION & LEGACY v8 DATA RECOVERY
+        // 3. INITIALIZATION & FULL LEGACY DATA RECOVERY (BUILDINGS + ALL LOGS)
         // =========================================================================
         window.addEventListener("DOMContentLoaded", async () => {
             try {
@@ -1177,7 +1175,7 @@
             detectedPlatformLabel = getAccuratePlatformLabel();
             initPersistentDeviceIdentity();
             loadLocalFallbackState();
-            recoverLegacyBrowserData(false);
+            await recoverLegacyBrowserData(false);
             determineRouteAndBuilding();
             initBaseUrls();
 
@@ -1206,8 +1204,10 @@
             }
         });
 
-        window.recoverLegacyBrowserData = function(manualTrigger = false) {
-            let recoveredCount = 0;
+        window.recoverLegacyBrowserData = async function(manualTrigger = false) {
+            let recoveredBuildings = 0;
+            let recoveredLogs = [];
+
             try {
                 const oldBuildingsRaw = localStorage.getItem("help2am_buildings_v8");
                 if (oldBuildingsRaw) {
@@ -1216,40 +1216,84 @@
                         Object.values(oldBuildings).forEach((b) => {
                             if (b && b.id && !buildingsMap[b.id]) {
                                 buildingsMap[b.id] = b;
-                                recoveredCount++;
+                                recoveredBuildings++;
                             }
                         });
                     }
                 }
 
-                const oldLogsRaw = localStorage.getItem("help2am_logs_v8");
-                if (oldLogsRaw) {
-                    const oldLogs = JSON.parse(oldLogsRaw);
-                    if (Array.isArray(oldLogs)) {
-                        const baseTemplate = Object.values(buildingsMap)[0] || DEFAULT_BUILDINGS["Boys-Hostel-Block-A"];
-                        oldLogs.forEach((log) => {
-                            if (log && log.buildingId && log.buildingName && !buildingsMap[log.buildingId]) {
-                                buildingsMap[log.buildingId] = {
-                                    ...baseTemplate,
-                                    id: log.buildingId,
-                                    name: log.buildingName
-                                };
-                                recoveredCount++;
-                            }
-                        });
+                const legacyLogKeys = ["help2am_logs_v8", "help2am_logs_v7", "help2am_logs_v6"];
+                for (let k = 0; k < localStorage.length; k++) {
+                    const keyName = localStorage.key(k);
+                    if (keyName && keyName.startsWith("help2am_logs_") && keyName !== STORAGE_LOGS_KEY && !legacyLogKeys.includes(keyName)) {
+                        legacyLogKeys.push(keyName);
                     }
                 }
+
+                const baseTemplate = Object.values(buildingsMap)[0] || DEFAULT_BUILDINGS["Boys-Hostel-Block-A"];
+
+                legacyLogKeys.forEach((storageKey) => {
+                    const raw = localStorage.getItem(storageKey);
+                    if (!raw) return;
+                    const parsedLogs = JSON.parse(raw);
+                    if (!Array.isArray(parsedLogs)) return;
+
+                    parsedLogs.forEach((log) => {
+                        if (!log) return;
+                        if (log.buildingId && log.buildingName && !buildingsMap[log.buildingId]) {
+                            buildingsMap[log.buildingId] = {
+                                ...baseTemplate,
+                                id: log.buildingId,
+                                name: log.buildingName
+                            };
+                            recoveredBuildings++;
+                        }
+                        const sig = log.eventId || `${log.category}_${log.timestampMs}_${log.action}`;
+                        if (!seenEventSignatures.has(sig)) {
+                            const normalized = { ...log, eventId: sig };
+                            upsertHistoryEntryLive(normalized, true);
+                            recoveredLogs.push(normalized);
+                        }
+                    });
+                });
             } catch (e) {}
 
-            if (recoveredCount > 0) {
+            if (recoveredBuildings > 0 || recoveredLogs.length > 0) {
                 saveLocalFallbackState();
-                persistAllBuildingsToCloud();
-                if (currentRoute === "admin" && isAdminAuthenticated) renderAdminDashboard();
-                if (manualTrigger) {
-                    showToast(`Recovered ${recoveredCount} building(s) from browser cache & synced to Cloud!`);
+                updateCountersUI();
+                if (currentRoute === "admin" && isAdminAuthenticated) {
+                    renderAdminDashboard();
+                }
+
+                if (recoveredBuildings > 0) {
+                    await persistAllBuildingsToCloud();
+                }
+
+                if (recoveredLogs.length > 0) {
+                    showToast(`Recovered ${recoveredLogs.length} historical logs! Saving to Google Sheet...`);
+                    (async () => {
+                        for (let i = 0; i < recoveredLogs.length; i++) {
+                            await postToGoogleCloud({ action: "upsertLog", entry: recoveredLogs[i] });
+                            await new Promise((r) => setTimeout(r, 180));
+                        }
+                        showToast(`All ${recoveredLogs.length} recovered logs saved permanently to Google Sheet!`);
+                    })();
+                } else if (manualTrigger) {
+                    showToast(`Recovered ${recoveredBuildings} building(s) & synced to Google Cloud!`);
                 }
             } else if (manualTrigger) {
-                showToast("No additional cached buildings found in this browser.");
+                if (historyLogs.length > 0) {
+                    showToast(`Syncing all ${historyLogs.length} logs to Google Sheet...`);
+                    (async () => {
+                        for (let i = 0; i < historyLogs.length; i++) {
+                            await postToGoogleCloud({ action: "upsertLog", entry: historyLogs[i] });
+                            await new Promise((r) => setTimeout(r, 180));
+                        }
+                        showToast(`All ${historyLogs.length} logs synced to Google Sheet!`);
+                    })();
+                } else {
+                    showToast("No additional cached data found in this browser.");
+                }
             }
         };
 
