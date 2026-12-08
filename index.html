@@ -217,7 +217,6 @@
                 </button>
             </div>
 
-            <!-- Real-Time Email Dispatch Status Banner -->
             <div id="otp-dispatch-banner" class="p-3.5 rounded-2xl bg-sky-950/60 border border-sky-500/40 text-xs text-sky-200 space-y-2 leading-relaxed">
                 <div class="font-extrabold text-sky-300 flex items-center justify-between gap-2 flex-wrap">
                     <span>📧 Gmail Verification Delivery</span>
@@ -504,7 +503,7 @@
 
         <footer class="border-t border-slate-900 py-5 px-5 text-center">
             <p class="text-xs text-slate-500">
-                Help at 2 AM • Global Retained Cloud QR Emergency Portal
+                Help at 2 AM • Permanent Cloud-Backed Campus Emergency System
             </p>
         </footer>
     </div>
@@ -521,22 +520,23 @@
                     </div>
                     <div>
                         <div class="flex items-center gap-2.5 flex-wrap">
-                            <span id="admin-stream-status" class="px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[10px] font-extrabold uppercase flex items-center gap-1.5">
+                            <span id="cloud-db-status-badge" class="px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[10px] font-extrabold uppercase flex items-center gap-1.5">
                                 <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
-                                CONNECTING GLOBAL CLOUD...
+                                SYNCING GOOGLE CLOUD DB...
+                            </span>
+                            <span id="admin-stream-status" class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-extrabold uppercase flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                REAL-TIME STREAM
                             </span>
                             <span id="admin-active-user-badge" class="px-2.5 py-1 rounded-md bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[11px] font-mono font-bold">
                                 Admin: Mayank
-                            </span>
-                            <span id="admin-room-badge" class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-mono">
-                                Room: ship.page
                             </span>
                             <span id="admin-live-counter-badge" class="px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-500/35 text-sky-300 text-[11px] font-mono font-extrabold">
                                 0 Joined • 0 Total Users • 0 Calls
                             </span>
                         </div>
                         <p class="text-xs text-slate-400 mt-1">
-                            Developer Command Center • Live Users Joined, Total Users, Device IDs, Public IPs, ISPs, Live GPS & Call Redirections
+                            Exhibition Command Center • Permanent Google Cloud & Google Sheets Database, Live Users Joined, Device IDs, Public IPs & Call Redirections
                         </p>
                     </div>
                 </div>
@@ -549,22 +549,35 @@
                         </span>
                         <span id="admin-users-joined-count">0 Users Joined</span>
                     </span>
-                    <span id="admin-total-users-header-badge" title="Total cumulative users who have accessed the portal"
-                        class="px-3.5 py-2.5 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-300 font-mono font-extrabold text-xs flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                        <span id="admin-total-users-count">0 Total Users</span>
-                    </span>
+                    <button onclick="openGoogleSheetDatabase()"
+                        title="Open Live Google Sheets Cloud Database"
+                        class="px-3.5 py-2.5 rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <span>Google Sheet DB ↗</span>
+                    </button>
+                    <button onclick="manualCloudSyncNow()"
+                        title="Force Pull & Push Sync with Google Cloud Database"
+                        class="px-3.5 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                        <span>Sync Cloud</span>
+                    </button>
+                    <button onclick="toggleExhibitionFullscreen()"
+                        title="Toggle Fullscreen Exhibition Display"
+                        class="px-3.5 py-2.5 rounded-xl bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/40 text-indigo-300 font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+                        <span>Fullscreen</span>
+                    </button>
                     <button onclick="openMasterResetAuthModal()"
                         title="Change Password (Requires Master Admin Credentials)"
-                        class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2 transition active:scale-95">
+                        class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-                        <span>Change Password</span>
+                        <span>Password</span>
                     </button>
                     <button onclick="lockAdminSession()"
                         title="Lock Admin Console"
-                        class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-white font-bold text-xs flex items-center gap-2 transition active:scale-95">
+                        class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 hover:text-white font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-                        <span>Lock Admin</span>
+                        <span>Lock</span>
                     </button>
                     <button onclick="openUserPreviewForSelectedBuilding()"
                         class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs flex items-center gap-2 shadow-lg shadow-red-950/50 transition active:scale-95">
@@ -605,7 +618,7 @@
                 <div class="bg-[#101624] border border-slate-800 rounded-2xl p-5 space-y-1.5">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Active Buildings</div>
                     <div id="stat-buildings" class="text-3xl font-black text-white">3</div>
-                    <div class="text-xs text-slate-400">Unique QR per building</div>
+                    <div class="text-xs text-slate-400">Permanent Cloud QR profiles</div>
                 </div>
                 <div class="bg-[#101624] border border-slate-800 rounded-2xl p-5 space-y-1.5">
                     <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Admin Edits</div>
@@ -621,7 +634,7 @@
                             <div class="flex items-center gap-2">
                                 <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
                                 <span class="text-[11px] font-extrabold uppercase tracking-widest text-sky-400">
-                                    Live Users Joined & Total Telemetry
+                                    Live Users Joined & Persistent Telemetry
                                 </span>
                             </div>
                             <h2 class="text-xl font-black text-white mt-1">All Users, Network IPs, ISPs, GPS & Calls</h2>
@@ -676,7 +689,7 @@
                                 </span>
                                 <h2 class="text-xl font-black text-white mt-1">Developer Logins & Edits</h2>
                                 <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-                                    Records once per admin session. Isolated from user visits.
+                                    Persisted in Google Cloud & Google Sheet. Isolated from user visits.
                                 </p>
                             </div>
                             <button type="button" onclick="clearDeveloperLogs()"
@@ -695,24 +708,48 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-5">
                         <div>
                             <span class="text-[11px] font-extrabold uppercase tracking-widest text-amber-400">
-                                Global Live User Interface Sync
+                                Permanent Google Cloud Building Profiles
                             </span>
-                            <h2 class="text-xl font-black text-white mt-0.5">Building Contacts & Name Control</h2>
+                            <h2 class="text-xl font-black text-white mt-0.5">Building Contacts, Backup & Name Control</h2>
                         </div>
-                        <button type="button" onclick="promptNewBuilding()"
-                            class="px-4 py-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition">
-                            + Add New Building QR
-                        </button>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="recoverLegacyBrowserData(true)"
+                                title="Scan local browser cache for previous v8 buildings and upload to cloud"
+                                class="px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-300 font-bold text-xs transition">
+                                Recover Cache
+                            </button>
+                            <button type="button" onclick="exportBuildingsJSON()"
+                                title="Download JSON backup of all buildings"
+                                class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs transition">
+                                Backup JSON
+                            </button>
+                            <button type="button" onclick="triggerImportBuildingsJSON()"
+                                title="Restore buildings from a JSON backup file"
+                                class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs transition">
+                                Restore JSON
+                            </button>
+                            <input type="file" id="import-buildings-file" accept=".json,application/json" class="hidden" onchange="handleImportBuildingsJSON(event)">
+                            <button type="button" onclick="promptNewBuilding()"
+                                class="px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition">
+                                + Add Building QR
+                            </button>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label for="admin-building-select" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                                Active Building Profile
+                                Active Building Profile (<span id="building-count-inline">3</span> Saved in Cloud)
                             </label>
-                            <select id="admin-building-select" onchange="selectBuilding(this.value)"
-                                class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:border-red-500">
-                            </select>
+                            <div class="flex gap-2">
+                                <select id="admin-building-select" onchange="selectBuilding(this.value)"
+                                    class="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-white text-sm font-semibold focus:outline-none focus:border-red-500">
+                                </select>
+                                <button type="button" onclick="deleteCurrentBuilding()" title="Delete Selected Building"
+                                    class="px-3.5 py-3 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-300 font-bold text-xs shrink-0 transition">
+                                    Delete
+                                </button>
+                            </div>
                         </div>
 
                         <div>
@@ -732,14 +769,14 @@
 
                     <div id="new-building-box" class="hidden p-5 rounded-2xl bg-slate-950/90 border border-emerald-500/35 space-y-3">
                         <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
-                            Create Building With Dedicated QR Code
+                            Create Building With Dedicated Permanent QR Code
                         </div>
                         <div class="flex flex-col sm:flex-row gap-3">
                             <input type="text" id="new-building-input" placeholder="e.g., Engineering Block C"
                                 class="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-emerald-400">
                             <button type="button" onclick="createNewBuilding()"
                                 class="px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs transition">
-                                Save & Generate QR
+                                Save to Cloud & Generate QR
                             </button>
                         </div>
                     </div>
@@ -812,7 +849,7 @@
 
                         <button type="submit"
                             class="w-full py-3.5 px-5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-black text-xs uppercase tracking-wider shadow-lg shadow-red-950/50 transition">
-                            Save Contacts to All Remote Devices (QR Unchanged)
+                            Save Contacts Permanently to Google Cloud (QR Unchanged)
                         </button>
                     </form>
                 </section>
@@ -834,11 +871,20 @@
                         </div>
 
                         <div>
-                            <label for="admin-base-url" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">
-                                Hosted Website Base URL (e.g. GitHub Pages / Cloudflare Pages URL)
-                            </label>
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <label for="admin-base-url" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                    Hosted Website Base URL (Saved in Cloud)
+                                </label>
+                                <button type="button" onclick="savePublicBaseUrlToCloud()"
+                                    class="px-2.5 py-0.5 rounded-md bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold">
+                                    Save URL
+                                </button>
+                            </div>
                             <input type="text" id="admin-base-url" oninput="previewBuildingQR()"
                                 class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-slate-300 font-mono text-xs">
+                            <div id="base-url-warning" class="hidden mt-1.5 text-[11px] text-amber-300 font-semibold">
+                                ⚠ Enter your public https:// GitHub Pages URL above so phones can scan this QR code.
+                            </div>
                         </div>
 
                         <div id="qr-encoded-url-box"
@@ -861,12 +907,13 @@
         </main>
     </div>
 
-    <!-- Global Cross-Network Telemetry, Real-Time Connected Presence & Verified Gmail OTP Delivery -->
+    <!-- Permanent Google Cloud + Google Sheets Database + Real-Time Cross-Network Telemetry -->
     <script>
         // =========================================================================
-        // 1. DEFAULT BUILDINGS & GMAIL RELAY CONFIGURATION
+        // 1. GOOGLE APPS SCRIPT PERMANENT CLOUD & SHEETS BACKEND
         // =========================================================================
-        const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzgXmO9KFANWnfbIguQYCCUDrlhIi8YvlbMoueQOt20nrWDc1B7BG0Hiz7McJ6AsVeJlg/exec";
+        const GOOGLE_APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwOlfK_utBKdT-Mb-rqD9gKC_53TDku0AZiKtFXUPdWV9GnrYBj8RADmFoI4wfD-t3HRQ/exec";
+        const DEFAULT_GITHUB_BASE_URL = "https://mayankgupta240507.github.io/help-at-2am/";
 
         const DEFAULT_BUILDINGS = {
             "Boys-Hostel-Block-A": {
@@ -903,13 +950,15 @@
 
         let buildingsMap = {};
         let historyLogs = [];
+        let appConfig = { publicBaseUrl: DEFAULT_GITHUB_BASE_URL };
+        let cloudSheetUrl = null;
         let selectedBuildingId = "Boys-Hostel-Block-A";
         let activeUserFeedTab = "USER_ALL";
         let currentRoute = "user";
         let userCoords = null;
         let isAdminAuthenticated = false;
-        let currentAdminUser = "Mayank";
         let devLoginLoggedThisSession = false;
+        let cloudSyncReady = false;
 
         let activeLiveVisitorId = null;
         let deviceShortToken = null;
@@ -919,10 +968,11 @@
         let scanEventEntryId = null;
 
         const livePresenceMap = new Map();
-        const PRESENCE_HEARTBEAT_MS = 2500;
-        const PRESENCE_TTL_MS = 7000;
+        const PRESENCE_HEARTBEAT_MS = 4500;
+        const PRESENCE_TTL_MS = 25000;
         let presenceHeartbeatTimer = null;
         let presencePruneTimer = null;
+        let cloudPollTimer = null;
 
         const AUTHORIZED_DEV_USERNAME = "Mayank";
         const DEFAULT_MAYANK_PASSWORD = "12526686";
@@ -933,22 +983,18 @@
         let activeOtpCode = null;
         let activeOtpExpiresAt = 0;
 
-        const hostSlug = (window.location.hostname || 'ship_live_local')
-            .toLowerCase()
-            .replace(/[^a-z0-9]/g, '_')
-            .replace(/_+/g, '_')
-            .replace(/^_|_$/g, '') || 'ship_live_local';
-
-        const CLOUD_NAMESPACE = `help2am_global_v8_${hostSlug}`;
-        const NTFY_TOPIC = `help2am-global-v8-${hostSlug.slice(0, 32)}`;
-        const NTFY_URL = `https://ntfy.sh/${NTFY_TOPIC}`;
-        const LIVE_CHANNEL_NAME = `help2am_bc_${hostSlug}`;
-        const LIVE_RELAY_STORAGE_KEY = `help2am_ls_relay_${hostSlug}`;
-        const MAYANK_PWD_HASH_KEY = `help2am_mayank_pwd_hash_${hostSlug}`;
+        // Unified global namespace across file://, localhost, and github.io
+        const CLOUD_NAMESPACE = "help2am_prod_v1";
+        const LIVE_CHANNEL_NAME = "help2am_bc_prod_v1";
+        const LIVE_RELAY_STORAGE_KEY = "help2am_ls_relay_prod_v1";
+        const STORAGE_BUILDINGS_KEY = "help2am_buildings_v9";
+        const STORAGE_LOGS_KEY = "help2am_logs_v9";
+        const STORAGE_CONFIG_KEY = "help2am_config_v9";
+        const MAYANK_PWD_HASH_KEY = "help2am_mayank_pwd_hash_v9";
 
         const MQTT_BROKERS = [
-            'wss://broker.emqx.io:8084/mqtt',
-            'wss://broker.hivemq.com:8884/mqtt'
+            "wss://broker.emqx.io:8084/mqtt",
+            "wss://broker.hivemq.com:8884/mqtt"
         ];
         let mqttClient = null;
         let mqttConnected = false;
@@ -957,16 +1003,173 @@
         let seenEventSignatures = new Set();
 
         // =========================================================================
-        // 2. INITIALIZATION & SILENT DEVICE IDENTITY (ONLY BROWSER GPS POPUP)
+        // 2. GOOGLE APPS SCRIPT PERMANENT CLOUD & SHEET API HELPERS
         // =========================================================================
-        window.addEventListener('DOMContentLoaded', async () => {
+        async function postToGoogleCloud(payloadObj, useBeacon = false) {
+            if (!GOOGLE_APPS_SCRIPT_URL || !GOOGLE_APPS_SCRIPT_URL.startsWith("https://script.google.com/")) {
+                return null;
+            }
+            const bodyStr = JSON.stringify(payloadObj);
+
+            if (useBeacon && navigator.sendBeacon) {
+                try {
+                    navigator.sendBeacon(GOOGLE_APPS_SCRIPT_URL, new Blob([bodyStr], { type: "text/plain;charset=utf-8" }));
+                    return { ok: true, beacon: true };
+                } catch (e) {}
+            }
+
             try {
-                isAdminAuthenticated = sessionStorage.getItem('help2am_admin_unlocked') === 'true';
-                currentAdminUser = AUTHORIZED_DEV_USERNAME;
-                devLoginLoggedThisSession = sessionStorage.getItem('help2am_dev_login_logged') === 'true';
+                const resp = await fetch(GOOGLE_APPS_SCRIPT_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: bodyStr,
+                    keepalive: Boolean(useBeacon)
+                });
+                const text = await resp.text();
+                try {
+                    return JSON.parse(text);
+                } catch (e) {
+                    return { ok: resp.ok };
+                }
+            } catch (err) {
+                return null;
+            }
+        }
+
+        async function fetchStateFromGoogleCloud(isInitialBoot = false) {
+            if (!GOOGLE_APPS_SCRIPT_URL || !GOOGLE_APPS_SCRIPT_URL.startsWith("https://script.google.com/")) {
+                updateCloudDBBadge(false, "CLOUD URL MISSING");
+                return false;
+            }
+
+            try {
+                const url = `${GOOGLE_APPS_SCRIPT_URL}?action=getState&_t=${Date.now()}`;
+                const resp = await fetch(url, { cache: "no-store" });
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const data = await resp.json();
+
+                if (!data || !data.ok) {
+                    throw new Error((data && data.error) || "Invalid cloud response");
+                }
+
+                if (data.sheetUrl) {
+                    cloudSheetUrl = data.sheetUrl;
+                }
+
+                // 1. Buildings synchronization
+                if (data.buildings && typeof data.buildings === "object" && Object.keys(data.buildings).length > 0) {
+                    buildingsMap = data.buildings;
+                    saveLocalFallbackState();
+                } else if (isInitialBoot) {
+                    // First boot: seed Google Cloud & auto-create the Google Sheet database
+                    await postToGoogleCloud({
+                        action: "saveBuildings",
+                        buildings: buildingsMap,
+                        config: appConfig
+                    });
+                    // Fetch once more to grab the newly created Google Sheet URL
+                    setTimeout(() => fetchStateFromGoogleCloud(false), 1200);
+                }
+
+                // 2. Public Base URL Config synchronization
+                if (data.config && typeof data.config === "object") {
+                    appConfig = { ...appConfig, ...data.config };
+                    if (window.location.protocol === "https:") {
+                        const liveHostUrl = window.location.href.split("?")[0];
+                        if (!appConfig.publicBaseUrl || appConfig.publicBaseUrl.includes("your-site.pages.dev")) {
+                            appConfig.publicBaseUrl = liveHostUrl;
+                            postToGoogleCloud({ action: "saveConfig", config: appConfig });
+                        }
+                    }
+                    saveLocalFallbackState();
+                    syncBaseUrlInputFromConfig();
+                }
+
+                // 3. Admin Password Hash synchronization
+                if (data.authHash) {
+                    try { localStorage.setItem(MAYANK_PWD_HASH_KEY, data.authHash); } catch (e) {}
+                }
+
+                // 4. Persistent Telemetry Logs merge
+                if (Array.isArray(data.logs)) {
+                    for (let i = 0; i < data.logs.length; i++) {
+                        upsertHistoryEntryLive(data.logs[i], true);
+                    }
+                    saveLocalFallbackState();
+                }
+
+                // 5. Live Presence synchronization
+                if (data.presence && typeof data.presence === "object") {
+                    const now = Date.now();
+                    for (const [vid, info] of Object.entries(data.presence)) {
+                        if (info && info.online) {
+                            livePresenceMap.set(vid, {
+                                visitorId: vid,
+                                buildingId: info.buildingId || selectedBuildingId,
+                                localReceivedAt: now
+                            });
+                        }
+                    }
+                    for (const [vid, localInfo] of livePresenceMap.entries()) {
+                        if (vid === activeLiveVisitorId && currentRoute === "user" && document.visibilityState === "visible") {
+                            continue;
+                        }
+                        if (!data.presence[vid] && (now - (localInfo.localReceivedAt || 0) > PRESENCE_TTL_MS)) {
+                            livePresenceMap.delete(vid);
+                        }
+                    }
+                }
+
+                cloudSyncReady = true;
+                const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+                updateCloudDBBadge(true, `CLOUD DB SYNCED • ${timeStr}`);
+                updateCountersUI();
+
+                if (currentRoute === "user") renderUserEmergencyScreen();
+                if (currentRoute === "admin" && isAdminAuthenticated) renderAdminDashboard();
+                return true;
+            } catch (err) {
+                updateCloudDBBadge(false, "CLOUD RETRYING...");
+                return false;
+            }
+        }
+
+        function updateCloudDBBadge(isSynced, text) {
+            const badge = document.getElementById("cloud-db-status-badge");
+            if (!badge) return;
+            if (isSynced) {
+                badge.className = "px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-extrabold uppercase flex items-center gap-1.5";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ${escapeHTML(text)}`;
+            } else {
+                badge.className = "px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[10px] font-extrabold uppercase flex items-center gap-1.5";
+                badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> ${escapeHTML(text)}`;
+            }
+        }
+
+        window.manualCloudSyncNow = async function() {
+            showToast("Syncing with Google Cloud & Google Sheets...");
+            const ok = await fetchStateFromGoogleCloud(false);
+            if (ok) showToast("All buildings, settings & logs synced!");
+        };
+
+        window.openGoogleSheetDatabase = function() {
+            if (cloudSheetUrl) {
+                window.open(cloudSheetUrl, "_blank", "noopener");
+            } else {
+                window.open("https://drive.google.com/drive/search?q=Help%20at%202%20AM%20Cloud%20Database", "_blank", "noopener");
+                showToast("Searching Google Drive for 'Help at 2 AM — Cloud Database'...");
+            }
+        };
+
+        // =========================================================================
+        // 3. INITIALIZATION & LEGACY v8 DATA RECOVERY
+        // =========================================================================
+        window.addEventListener("DOMContentLoaded", async () => {
+            try {
+                isAdminAuthenticated = sessionStorage.getItem("help2am_admin_unlocked") === "true";
+                devLoginLoggedThisSession = sessionStorage.getItem("help2am_dev_login_logged") === "true";
             } catch (e) {
                 isAdminAuthenticated = false;
-                currentAdminUser = AUTHORIZED_DEV_USERNAME;
                 devLoginLoggedThisSession = false;
             }
 
@@ -974,53 +1177,108 @@
             detectedPlatformLabel = getAccuratePlatformLabel();
             initPersistentDeviceIdentity();
             loadLocalFallbackState();
+            recoverLegacyBrowserData(false);
             determineRouteAndBuilding();
             initBaseUrls();
 
-            if (currentRoute === 'user' && navigator.onLine !== false) {
+            if (currentRoute === "user" && navigator.onLine !== false) {
                 markLocalPresence(activeLiveVisitorId, true, selectedBuildingId);
             }
 
-            initGlobalCloudTelemetry();
-            startPresenceLoops();
             renderActiveView();
             updateCountersUI();
             startClocks();
 
+            // Pull permanent cloud state first
+            await fetchStateFromGoogleCloud(true);
+
+            // Re-apply URL building param after cloud load so QR building selection is respected
+            determineRouteAndBuilding();
+            renderActiveView();
+
+            // Start real-time MQTT + HTTPS cloud polling
+            initGlobalCloudTelemetry();
+            startPresenceLoops();
+
             await resolveNetworkIPAndLocation();
-            if (currentRoute === 'user') {
+            if (currentRoute === "user") {
                 registerOrRefreshDeviceScan(true);
             }
         });
 
-        function updateAdminHeaderIdentity() {
-            const badge = document.getElementById('admin-active-user-badge');
-            if (badge) {
-                badge.textContent = `Admin: ${AUTHORIZED_DEV_USERNAME}`;
+        window.recoverLegacyBrowserData = function(manualTrigger = false) {
+            let recoveredCount = 0;
+            try {
+                const oldBuildingsRaw = localStorage.getItem("help2am_buildings_v8");
+                if (oldBuildingsRaw) {
+                    const oldBuildings = JSON.parse(oldBuildingsRaw);
+                    if (oldBuildings && typeof oldBuildings === "object") {
+                        Object.values(oldBuildings).forEach((b) => {
+                            if (b && b.id && !buildingsMap[b.id]) {
+                                buildingsMap[b.id] = b;
+                                recoveredCount++;
+                            }
+                        });
+                    }
+                }
+
+                const oldLogsRaw = localStorage.getItem("help2am_logs_v8");
+                if (oldLogsRaw) {
+                    const oldLogs = JSON.parse(oldLogsRaw);
+                    if (Array.isArray(oldLogs)) {
+                        const baseTemplate = Object.values(buildingsMap)[0] || DEFAULT_BUILDINGS["Boys-Hostel-Block-A"];
+                        oldLogs.forEach((log) => {
+                            if (log && log.buildingId && log.buildingName && !buildingsMap[log.buildingId]) {
+                                buildingsMap[log.buildingId] = {
+                                    ...baseTemplate,
+                                    id: log.buildingId,
+                                    name: log.buildingName
+                                };
+                                recoveredCount++;
+                            }
+                        });
+                    }
+                }
+            } catch (e) {}
+
+            if (recoveredCount > 0) {
+                saveLocalFallbackState();
+                persistAllBuildingsToCloud();
+                if (currentRoute === "admin" && isAdminAuthenticated) renderAdminDashboard();
+                if (manualTrigger) {
+                    showToast(`Recovered ${recoveredCount} building(s) from browser cache & synced to Cloud!`);
+                }
+            } else if (manualTrigger) {
+                showToast("No additional cached buildings found in this browser.");
             }
+        };
+
+        function updateAdminHeaderIdentity() {
+            const badge = document.getElementById("admin-active-user-badge");
+            if (badge) badge.textContent = `Admin: ${AUTHORIZED_DEV_USERNAME}`;
         }
 
         function getAccuratePlatformLabel() {
-            const ua = navigator.userAgent || '';
-            if (/iphone/i.test(ua)) return 'iPhone (iOS)';
-            if (/ipad|ipod/i.test(ua)) return 'iPad (iPadOS)';
-            if (/android/i.test(ua)) return 'Android Phone';
-            if (/windows/i.test(ua)) return 'Windows PC';
-            if (/macintosh|mac os x/i.test(ua) && navigator.maxTouchPoints > 1) return 'iPad (iPadOS)';
-            if (/macintosh|mac os x/i.test(ua)) return 'Mac';
-            if (/linux/i.test(ua)) return 'Linux';
-            return 'Mobile / Web Device';
+            const ua = navigator.userAgent || "";
+            if (/iphone/i.test(ua)) return "iPhone (iOS)";
+            if (/ipad|ipod/i.test(ua)) return "iPad (iPadOS)";
+            if (/android/i.test(ua)) return "Android Phone";
+            if (/windows/i.test(ua)) return "Windows PC";
+            if (/macintosh|mac os x/i.test(ua) && navigator.maxTouchPoints > 1) return "iPad (iPadOS)";
+            if (/macintosh|mac os x/i.test(ua)) return "Mac";
+            if (/linux/i.test(ua)) return "Linux";
+            return "Mobile / Web Device";
         }
 
         function initPersistentDeviceIdentity() {
             try {
-                let vid = localStorage.getItem('help2am_device_uuid_v8');
+                let vid = localStorage.getItem("help2am_device_uuid_v8");
                 if (!vid) {
-                    const randHex = (typeof crypto !== 'undefined' && crypto.randomUUID)
-                        ? crypto.randomUUID().replace(/-/g, '').toUpperCase()
+                    const randHex = (typeof crypto !== "undefined" && crypto.randomUUID)
+                        ? crypto.randomUUID().replace(/-/g, "").toUpperCase()
                         : (Date.now().toString(16) + Math.random().toString(16).slice(2, 10)).toUpperCase();
                     vid = `DEV-${randHex.slice(0, 4)}-${randHex.slice(4, 8)}`;
-                    localStorage.setItem('help2am_device_uuid_v8', vid);
+                    localStorage.setItem("help2am_device_uuid_v8", vid);
                 }
                 activeLiveVisitorId = vid;
                 deviceShortToken = vid;
@@ -1029,19 +1287,19 @@
                 deviceShortToken = activeLiveVisitorId;
             }
 
-            const badge = document.getElementById('user-device-badge');
+            const badge = document.getElementById("user-device-badge");
             if (badge) badge.textContent = deviceShortToken;
         }
 
         async function resolveNetworkIPAndLocation() {
             try {
-                const resp = await fetch('https://ipwho.is/', { cache: 'no-store' });
+                const resp = await fetch("https://ipwho.is/", { cache: "no-store" });
                 if (resp.ok) {
                     const data = await resp.json();
                     if (data && data.success !== false && data.ip) {
                         detectedPublicIP = data.ip;
-                        detectedNetworkISP = (data.connection && (data.connection.isp || data.connection.org)) || '';
-                        const cityPart = [data.city, data.region, data.country].filter(Boolean).join(', ');
+                        detectedNetworkISP = (data.connection && (data.connection.isp || data.connection.org)) || "";
+                        const cityPart = [data.city, data.region, data.country].filter(Boolean).join(", ");
                         if (cityPart && (!userCoords || !userCoords.precise)) {
                             userCoords = {
                                 lat: data.latitude ? Number(data.latitude).toFixed(4) : null,
@@ -1058,7 +1316,7 @@
 
             if (detectedPublicIP === "Resolving IP...") {
                 try {
-                    const ipResp = await fetch('https://api.ipify.org?format=json', { cache: 'no-store' });
+                    const ipResp = await fetch("https://api.ipify.org?format=json", { cache: "no-store" });
                     if (ipResp.ok) {
                         const ipData = await ipResp.json();
                         if (ipData && ipData.ip) detectedPublicIP = ipData.ip;
@@ -1084,7 +1342,7 @@
 
             if (!existingId) {
                 const foundInLogs = historyLogs.find(
-                    (l) => l.category === 'SCAN' && l.visitorId === activeLiveVisitorId && l.buildingId === selectedBuildingId
+                    (l) => l.category === "SCAN" && l.visitorId === activeLiveVisitorId && l.buildingId === selectedBuildingId
                 );
                 if (foundInLogs && foundInLogs.eventId) {
                     existingId = foundInLogs.eventId;
@@ -1103,12 +1361,12 @@
 
                 recordEvent({
                     eventId: scanEventEntryId,
-                    category: 'SCAN',
+                    category: "SCAN",
                     action: `User Connected (${b.name})`,
                     buildingId: selectedBuildingId,
                     buildingName: b.name,
                     targetLabel: `${deviceShortToken} • ${detectedPlatformLabel}`,
-                    phone: '-',
+                    phone: "-",
                     visitorId: activeLiveVisitorId,
                     platform: detectedPlatformLabel,
                     ipAddress: detectedPublicIP,
@@ -1123,7 +1381,7 @@
         }
 
         function capturePreciseGPSLocation() {
-            if (!('geolocation' in navigator)) {
+            if (!("geolocation" in navigator)) {
                 updateUserGPSBadge(false);
                 return;
             }
@@ -1163,12 +1421,13 @@
             const mergedEntry = existing ? { ...existing, ...patch } : null;
             patchHistoryEntryLive(scanEventEntryId, patch);
             if (mergedEntry) {
-                publishRetainedCloudRecord('scans', scanEventEntryId, mergedEntry);
+                publishMqttLiveRecord("scans", scanEventEntryId, mergedEntry);
+                postToGoogleCloud({ action: "upsertLog", entry: mergedEntry });
             }
         }
 
         // =========================================================================
-        // 3. LIVE CONNECTED PRESENCE ENGINE
+        // 4. DUAL-TRANSPORT LIVE PRESENCE (HTTPS GOOGLE CLOUD + WSS MQTT)
         // =========================================================================
         function markLocalPresence(visitorId, isOnline, buildingId) {
             if (!visitorId) return;
@@ -1189,7 +1448,7 @@
             const topic = `${CLOUD_NAMESPACE}/presence/${activeLiveVisitorId}`;
             const b = getActiveBuilding();
 
-            if (isOnline && currentRoute === 'user' && navigator.onLine !== false) {
+            if (isOnline && currentRoute === "user" && navigator.onLine !== false) {
                 markLocalPresence(activeLiveVisitorId, true, b.id);
                 const presenceObj = {
                     visitorId: activeLiveVisitorId,
@@ -1202,116 +1461,109 @@
                 const payloadStr = JSON.stringify(presenceObj);
 
                 if (mqttClient && mqttConnected) {
-                    try {
-                        mqttClient.publish(topic, payloadStr, { retain: true, qos: qosLevel });
-                    } catch (e) {}
+                    try { mqttClient.publish(topic, payloadStr, { retain: true, qos: qosLevel }); } catch (e) {}
                 } else {
                     outboundPublishQueue.push({ topic, payload: payloadStr, retain: true });
                 }
 
-                const envelope = { type: 'PRESENCE_PING', presence: presenceObj };
-                const serialized = JSON.stringify(envelope);
+                postToGoogleCloud({
+                    action: "heartbeat",
+                    visitorId: activeLiveVisitorId,
+                    buildingId: b.id,
+                    online: true
+                });
+
+                const envelope = { type: "PRESENCE_PING", presence: presenceObj };
                 try { if (liveBroadcastChannel) liveBroadcastChannel.postMessage(envelope); } catch (e) {}
-                try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, serialized); } catch (e) {}
+                try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, JSON.stringify(envelope)); } catch (e) {}
             } else {
                 markLocalPresence(activeLiveVisitorId, false);
 
                 if (mqttClient && mqttConnected) {
-                    try {
-                        mqttClient.publish(topic, '', { retain: true, qos: 1 });
-                    } catch (e) {}
+                    try { mqttClient.publish(topic, "", { retain: true, qos: 1 }); } catch (e) {}
                 }
 
-                const leaveEnvelope = { type: 'PRESENCE_LEAVE', visitorId: activeLiveVisitorId };
-                const serializedLeave = JSON.stringify(leaveEnvelope);
+                postToGoogleCloud({
+                    action: "heartbeat",
+                    visitorId: activeLiveVisitorId,
+                    online: false
+                }, true);
+
+                const leaveEnvelope = { type: "PRESENCE_LEAVE", visitorId: activeLiveVisitorId };
                 try { if (liveBroadcastChannel) liveBroadcastChannel.postMessage(leaveEnvelope); } catch (e) {}
-                try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, serializedLeave); } catch (e) {}
-                try {
-                    if (navigator.sendBeacon) {
-                        navigator.sendBeacon(NTFY_URL, new Blob([serializedLeave], { type: 'text/plain;charset=UTF-8' }));
-                    } else {
-                        fetch(NTFY_URL, { method: 'POST', body: serializedLeave, keepalive: true }).catch(() => {});
-                    }
-                } catch (e) {}
+                try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, JSON.stringify(leaveEnvelope)); } catch (e) {}
             }
         }
 
         function startPresenceLoops() {
             presenceHeartbeatTimer = setInterval(() => {
-                if (currentRoute === 'user' && document.visibilityState === 'visible' && navigator.onLine !== false) {
+                if (currentRoute === "user" && document.visibilityState === "visible" && navigator.onLine !== false) {
                     publishUserPresence(true, 0);
                 }
             }, PRESENCE_HEARTBEAT_MS);
+
+            cloudPollTimer = setInterval(() => {
+                if (currentRoute === "admin" && isAdminAuthenticated && document.visibilityState === "visible") {
+                    fetchStateFromGoogleCloud(false);
+                }
+            }, 5000);
 
             presencePruneTimer = setInterval(() => {
                 const now = Date.now();
                 let removedAny = false;
                 for (const [vid, info] of livePresenceMap.entries()) {
-                    if (vid === activeLiveVisitorId && currentRoute === 'user' && document.visibilityState === 'visible' && navigator.onLine !== false) {
+                    if (vid === activeLiveVisitorId && currentRoute === "user" && document.visibilityState === "visible" && navigator.onLine !== false) {
                         info.localReceivedAt = now;
                         continue;
                     }
                     if (now - (info.localReceivedAt || 0) > PRESENCE_TTL_MS) {
                         livePresenceMap.delete(vid);
                         removedAny = true;
-                        if (mqttClient && mqttConnected) {
-                            try {
-                                mqttClient.publish(`${CLOUD_NAMESPACE}/presence/${vid}`, '', { retain: true, qos: 0 });
-                            } catch (e) {}
-                        }
                     }
                 }
-                if (removedAny) {
-                    updateCountersUI();
-                }
-            }, 1500);
+                if (removedAny) updateCountersUI();
+            }, 2000);
         }
 
-        window.addEventListener('pagehide', () => {
-            if (currentRoute === 'user') publishUserPresence(false, 1);
+        window.addEventListener("pagehide", () => {
+            if (currentRoute === "user") publishUserPresence(false, 1);
         });
-        window.addEventListener('beforeunload', () => {
-            if (currentRoute === 'user') publishUserPresence(false, 1);
+        window.addEventListener("beforeunload", () => {
+            if (currentRoute === "user") publishUserPresence(false, 1);
         });
-        window.addEventListener('offline', () => {
-            if (currentRoute === 'user') publishUserPresence(false, 1);
+        window.addEventListener("offline", () => {
+            if (currentRoute === "user") publishUserPresence(false, 1);
         });
-        window.addEventListener('online', () => {
-            if (currentRoute === 'user' && document.visibilityState === 'visible') {
+        window.addEventListener("online", () => {
+            if (currentRoute === "user" && document.visibilityState === "visible") {
                 publishUserPresence(true, 1);
             }
         });
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'hidden') {
-                if (currentRoute === 'user') {
-                    publishUserPresence(false, 1);
-                }
-            } else if (document.visibilityState === 'visible') {
-                if (currentRoute === 'user' && navigator.onLine !== false) {
+        document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "hidden") {
+                if (currentRoute === "user") publishUserPresence(false, 1);
+            } else if (document.visibilityState === "visible") {
+                if (currentRoute === "user" && navigator.onLine !== false) {
                     publishUserPresence(true, 1);
                 }
                 try {
-                    const pendingRaw = localStorage.getItem('help2am_pending_call_flush');
+                    const pendingRaw = localStorage.getItem("help2am_pending_call_flush");
                     if (pendingRaw) {
                         const pendingEntry = JSON.parse(pendingRaw);
-                        publishRetainedCloudRecord('calls', pendingEntry.eventId, pendingEntry);
-                        localStorage.removeItem('help2am_pending_call_flush');
+                        publishMqttLiveRecord("calls", pendingEntry.eventId, pendingEntry);
+                        postToGoogleCloud({ action: "upsertLog", entry: pendingEntry });
+                        localStorage.removeItem("help2am_pending_call_flush");
                     }
                 } catch (e) {}
             }
         });
 
         // =========================================================================
-        // 4. GLOBAL CROSS-NETWORK MQTT OVER WSS + NTFY BACKUP
+        // 5. REAL-TIME WSS MQTT STREAM (SUB-SECOND OVERLAY ON TOP OF CLOUD DB)
         // =========================================================================
         function initGlobalCloudTelemetry() {
-            const roomBadge = document.getElementById('admin-room-badge');
-            if (roomBadge) {
-                roomBadge.textContent = `Room: ${window.location.hostname || 'local'}`;
-            }
-
             try {
-                if (typeof BroadcastChannel !== 'undefined') {
+                if (typeof BroadcastChannel !== "undefined") {
                     liveBroadcastChannel = new BroadcastChannel(LIVE_CHANNEL_NAME);
                     liveBroadcastChannel.onmessage = (msg) => {
                         if (msg && msg.data) handleIncomingCloudPayload(msg.data);
@@ -1320,29 +1572,28 @@
             } catch (e) {}
 
             connectMqttBroker(0);
-            initNtfyFallback();
         }
 
         function connectMqttBroker(brokerIdx) {
-            if (typeof mqtt === 'undefined') {
-                updateCloudConnectionStatus(false, 'HTTP RELAY MODE');
+            if (typeof mqtt === "undefined") {
+                updateStreamConnectionStatus(false, "HTTPS CLOUD MODE");
                 return;
             }
             const brokerUrl = MQTT_BROKERS[brokerIdx % MQTT_BROKERS.length];
-            const clientId = `h2am_${activeLiveVisitorId || 'cli'}_${Math.random().toString(16).slice(2, 8)}`;
+            const clientId = `h2am_${activeLiveVisitorId || "cli"}_${Math.random().toString(16).slice(2, 8)}`;
 
             const connectOpts = {
                 clientId,
                 clean: true,
                 connectTimeout: 6000,
-                reconnectPeriod: 3000,
-                keepalive: 5
+                reconnectPeriod: 4000,
+                keepalive: 10
             };
 
             if (activeLiveVisitorId) {
                 connectOpts.will = {
                     topic: `${CLOUD_NAMESPACE}/presence/${activeLiveVisitorId}`,
-                    payload: '',
+                    payload: "",
                     retain: true,
                     qos: 1
                 };
@@ -1351,13 +1602,12 @@
             try {
                 mqttClient = mqtt.connect(brokerUrl, connectOpts);
 
-                mqttClient.on('connect', () => {
+                mqttClient.on("connect", () => {
                     mqttConnected = true;
-                    updateCloudConnectionStatus(true, 'GLOBAL CLOUD LIVE');
-
+                    updateStreamConnectionStatus(true, "LIVE STREAM ON");
                     mqttClient.subscribe(`${CLOUD_NAMESPACE}/#`, { qos: 1 });
 
-                    if (currentRoute === 'user' && document.visibilityState === 'visible') {
+                    if (currentRoute === "user" && document.visibilityState === "visible") {
                         publishUserPresence(true, 1);
                     }
 
@@ -1367,8 +1617,8 @@
                     }
                 });
 
-                mqttClient.on('message', (topic, messageBuf) => {
-                    const raw = messageBuf ? messageBuf.toString() : '';
+                mqttClient.on("message", (topic, messageBuf) => {
+                    const raw = messageBuf ? messageBuf.toString() : "";
 
                     const presencePrefix = `${CLOUD_NAMESPACE}/presence/`;
                     if (topic.startsWith(presencePrefix)) {
@@ -1395,28 +1645,22 @@
                     try {
                         const parsed = JSON.parse(raw);
 
-                        if (topic === `${CLOUD_NAMESPACE}/auth/mayank_pwd`) {
-                            if (parsed && parsed.hash) {
-                                try { localStorage.setItem(MAYANK_PWD_HASH_KEY, parsed.hash); } catch (e) {}
-                            }
-                        } else if (topic.startsWith(`${CLOUD_NAMESPACE}/buildings/`)) {
-                            if (parsed && parsed.id) {
-                                buildingsMap[parsed.id] = parsed;
-                                saveLocalFallbackState();
-                                if (currentRoute === 'user') renderUserEmergencyScreen();
-                                if (currentRoute === 'admin' && isAdminAuthenticated) renderAdminDashboard();
-                            }
+                        if (topic === `${CLOUD_NAMESPACE}/buildings/sync_all` && parsed && parsed.buildings) {
+                            buildingsMap = parsed.buildings;
+                            saveLocalFallbackState();
+                            if (currentRoute === "user") renderUserEmergencyScreen();
+                            if (currentRoute === "admin" && isAdminAuthenticated) renderAdminDashboard();
                         } else if (
                             topic.startsWith(`${CLOUD_NAMESPACE}/scans/`) ||
                             topic.startsWith(`${CLOUD_NAMESPACE}/calls/`) ||
                             topic.startsWith(`${CLOUD_NAMESPACE}/dev/`)
                         ) {
                             if (parsed && parsed.eventId) {
-                                const isNew = upsertHistoryEntryLive(parsed);
-                                if (isNew && currentRoute === 'admin' && isAdminAuthenticated) {
-                                    if (parsed.category === 'SCAN' && parsed.visitorId !== activeLiveVisitorId) {
+                                const isNew = upsertHistoryEntryLive(parsed, false);
+                                if (isNew && currentRoute === "admin" && isAdminAuthenticated) {
+                                    if (parsed.category === "SCAN" && parsed.visitorId !== activeLiveVisitorId) {
                                         showToast(`NEW USER (${parsed.visitorId}): ${parsed.buildingName}`);
-                                    } else if (parsed.category === 'CALL' && parsed.visitorId !== activeLiveVisitorId) {
+                                    } else if (parsed.category === "CALL" && parsed.visitorId !== activeLiveVisitorId) {
                                         showToast(`REMOTE CALL (${parsed.visitorId}): ${parsed.action}`);
                                     }
                                 }
@@ -1425,131 +1669,129 @@
                     } catch (e) {}
                 });
 
-                mqttClient.on('offline', () => {
+                mqttClient.on("offline", () => {
                     mqttConnected = false;
-                    updateCloudConnectionStatus(false, 'RECONNECTING CLOUD...');
+                    updateStreamConnectionStatus(false, "HTTPS CLOUD SYNC");
                 });
 
-                mqttClient.on('error', () => {
+                mqttClient.on("error", () => {
                     mqttConnected = false;
                 });
             } catch (e) {
-                updateCloudConnectionStatus(false, 'HTTP RELAY MODE');
+                updateStreamConnectionStatus(false, "HTTPS CLOUD SYNC");
             }
         }
 
-        function updateCloudConnectionStatus(isOnline, labelText) {
-            const adminStatus = document.getElementById('admin-stream-status');
-            if (adminStatus) {
-                if (isOnline) {
-                    adminStatus.className = 'px-2.5 py-1 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-[10px] font-extrabold uppercase flex items-center gap-1.5';
-                    adminStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span> ${escapeHTML(labelText)}`;
-                } else {
-                    adminStatus.className = 'px-2.5 py-1 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[10px] font-extrabold uppercase flex items-center gap-1.5';
-                    adminStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span> ${escapeHTML(labelText)}`;
-                }
+        function updateStreamConnectionStatus(isOnline, labelText) {
+            const adminStatus = document.getElementById("admin-stream-status");
+            if (!adminStatus) return;
+            if (isOnline) {
+                adminStatus.className = "px-2.5 py-1 rounded-md bg-sky-500/15 border border-sky-500/35 text-sky-300 text-[10px] font-extrabold uppercase flex items-center gap-1.5";
+                adminStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sky-400 animate-ping"></span> ${escapeHTML(labelText)}`;
+            } else {
+                adminStatus.className = "px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-extrabold uppercase flex items-center gap-1.5";
+                adminStatus.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span> ${escapeHTML(labelText)}`;
             }
         }
 
-        function publishRetainedCloudRecord(bucket, recordId, dataObj) {
+        function publishMqttLiveRecord(bucket, recordId, dataObj) {
             const topic = `${CLOUD_NAMESPACE}/${bucket}/${recordId}`;
-            const payload = dataObj ? JSON.stringify(dataObj) : '';
+            const payload = dataObj ? JSON.stringify(dataObj) : "";
 
             if (mqttClient && mqttConnected) {
                 try {
-                    mqttClient.publish(topic, payload, { retain: true, qos: 1 });
+                    mqttClient.publish(topic, payload, { retain: false, qos: 1 });
                 } catch (e) {}
-            } else {
-                outboundPublishQueue.push({ topic, payload, retain: true });
+            } else if (dataObj) {
+                outboundPublishQueue.push({ topic, payload, retain: false });
             }
 
             if (dataObj) {
-                const envelope = { type: bucket === 'buildings' ? 'BUILDING_UPSERT' : 'LOG_ENTRY', entry: dataObj, building: dataObj };
-                const serialized = JSON.stringify(envelope);
+                const envelope = { type: "LOG_ENTRY", entry: dataObj };
                 try { if (liveBroadcastChannel) liveBroadcastChannel.postMessage(envelope); } catch (e) {}
-                try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, serialized); } catch (e) {}
-                try {
-                    if (navigator.sendBeacon) {
-                        navigator.sendBeacon(NTFY_URL, new Blob([serialized], { type: 'text/plain;charset=UTF-8' }));
-                    } else {
-                        fetch(NTFY_URL, { method: 'POST', body: serialized, keepalive: true }).catch(() => {});
-                    }
-                } catch (e) {}
+                try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, JSON.stringify(envelope)); } catch (e) {}
             }
-        }
-
-        function broadcastScopedClear(clearType) {
-            const envelope = { type: clearType };
-            const serialized = JSON.stringify(envelope);
-            try { if (liveBroadcastChannel) liveBroadcastChannel.postMessage(envelope); } catch (e) {}
-            try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, serialized); } catch (e) {}
-            try {
-                if (navigator.sendBeacon) {
-                    navigator.sendBeacon(NTFY_URL, new Blob([serialized], { type: 'text/plain;charset=UTF-8' }));
-                } else {
-                    fetch(NTFY_URL, { method: 'POST', body: serialized, keepalive: true }).catch(() => {});
-                }
-            } catch (e) {}
-        }
-
-        function initNtfyFallback() {
-            const connectSSE = () => {
-                try {
-                    if (typeof EventSource === 'undefined') return;
-                    const es = new EventSource(`${NTFY_URL}/sse`);
-                    es.onmessage = (evt) => {
-                        try {
-                            const outer = JSON.parse(evt.data);
-                            if (outer && outer.event === 'message' && outer.message) {
-                                handleIncomingCloudPayload(JSON.parse(outer.message));
-                            }
-                        } catch (e) {}
-                    };
-                    es.onerror = () => {
-                        try { es.close(); } catch (e) {}
-                        setTimeout(connectSSE, 4000);
-                    };
-                } catch (e) {}
-            };
-            connectSSE();
         }
 
         function handleIncomingCloudPayload(payload) {
             if (!payload || !payload.type) return;
-            if (payload.type === 'PRESENCE_PING' && payload.presence && payload.presence.visitorId) {
+            if (payload.type === "PRESENCE_PING" && payload.presence && payload.presence.visitorId) {
                 markLocalPresence(payload.presence.visitorId, true, payload.presence.buildingId);
-            } else if (payload.type === 'PRESENCE_LEAVE' && payload.visitorId) {
+            } else if (payload.type === "PRESENCE_LEAVE" && payload.visitorId) {
                 markLocalPresence(payload.visitorId, false);
-            } else if (payload.type === 'LOG_ENTRY' && payload.entry) {
-                upsertHistoryEntryLive(payload.entry);
-            } else if (payload.type === 'BUILDING_UPSERT' && payload.building && payload.building.id) {
-                buildingsMap[payload.building.id] = payload.building;
+            } else if (payload.type === "LOG_ENTRY" && payload.entry) {
+                upsertHistoryEntryLive(payload.entry, false);
+            } else if (payload.type === "BUILDINGS_SYNC" && payload.buildings) {
+                buildingsMap = payload.buildings;
                 saveLocalFallbackState();
-                if (currentRoute === 'user') renderUserEmergencyScreen();
-                if (currentRoute === 'admin' && isAdminAuthenticated) renderAdminDashboard();
-            } else if (payload.type === 'CLEAR_USER_LOGS') {
-                applyScopedLogRemoval((item) => item.category === 'SCAN' || item.category === 'CALL');
-            } else if (payload.type === 'CLEAR_DEV_LOGS') {
-                applyScopedLogRemoval((item) => item.category === 'DEV_LOGIN' || item.category === 'ADMIN');
-            } else if (payload.type === 'CLEAR_LOGS') {
-                applyScopedLogRemoval(() => true);
+                if (currentRoute === "user") renderUserEmergencyScreen();
+                if (currentRoute === "admin" && isAdminAuthenticated) renderAdminDashboard();
+            } else if (payload.type === "CLEAR_USER_LOGS") {
+                applyScopedLogRemoval((item) => item.category === "SCAN" || item.category === "CALL");
+            } else if (payload.type === "CLEAR_DEV_LOGS") {
+                applyScopedLogRemoval((item) => item.category === "DEV_LOGIN" || item.category === "ADMIN");
             }
         }
 
         // =========================================================================
-        // 5. BUILDING & ROUTING HELPERS
+        // 6. BUILDING & ROUTING HELPERS
         // =========================================================================
         function initBaseUrls() {
-            const baseInput = document.getElementById('admin-base-url');
+            const baseInput = document.getElementById("admin-base-url");
             if (!baseInput) return;
-            const currentHref = window.location.href || '';
-            const cleanBase = currentHref.startsWith('http')
-                ? currentHref.split('?')[0]
-                : 'https://your-site.pages.dev';
-            if (!baseInput.value || !baseInput.value.trim()) {
-                baseInput.value = cleanBase;
+            const currentHref = window.location.href || "";
+            if (appConfig.publicBaseUrl && appConfig.publicBaseUrl.startsWith("http")) {
+                baseInput.value = appConfig.publicBaseUrl;
+            } else if (currentHref.startsWith("http")) {
+                baseInput.value = currentHref.split("?")[0];
+                appConfig.publicBaseUrl = baseInput.value;
+            } else {
+                baseInput.value = DEFAULT_GITHUB_BASE_URL;
+                appConfig.publicBaseUrl = DEFAULT_GITHUB_BASE_URL;
+            }
+            updateBaseUrlWarning();
+        }
+
+        function syncBaseUrlInputFromConfig() {
+            const baseInput = document.getElementById("admin-base-url");
+            if (!baseInput) return;
+            if (appConfig.publicBaseUrl && appConfig.publicBaseUrl.startsWith("http")) {
+                baseInput.value = appConfig.publicBaseUrl;
+                generateBuildingOnlyQR(getActiveBuilding().name);
+            }
+            updateBaseUrlWarning();
+        }
+
+        function updateBaseUrlWarning() {
+            const baseInput = document.getElementById("admin-base-url");
+            const warnEl = document.getElementById("base-url-warning");
+            if (!baseInput || !warnEl) return;
+            const val = baseInput.value.trim();
+            if (!val || !val.startsWith("http")) {
+                warnEl.classList.remove("hidden");
+            } else {
+                warnEl.classList.add("hidden");
             }
         }
+
+        window.savePublicBaseUrlToCloud = async function() {
+            const baseInput = document.getElementById("admin-base-url");
+            if (!baseInput) return;
+            const cleanUrl = baseInput.value.trim().split("?")[0];
+            if (!cleanUrl.startsWith("http")) {
+                showToast("Enter a valid https:// GitHub Pages URL first.");
+                return;
+            }
+            appConfig.publicBaseUrl = cleanUrl;
+            saveLocalFallbackState();
+            generateBuildingOnlyQR(getActiveBuilding().name);
+            const res = await postToGoogleCloud({ action: "saveConfig", config: appConfig });
+            if (res && res.ok) {
+                showToast("Public QR Base URL saved permanently to Google Cloud!");
+            } else {
+                showToast("Saved locally — check internet to sync to Google Cloud.");
+            }
+        };
 
         function getActiveBuilding() {
             if (buildingsMap[selectedBuildingId]) {
@@ -1567,29 +1809,29 @@
         }
 
         function formatPhoneDisplay(raw) {
-            const cleaned = String(raw || '').trim();
-            if (!cleaned) return '';
-            const digits = cleaned.replace(/[^\d+]/g, '');
-            if (digits.startsWith('+91') && digits.length === 13) {
+            const cleaned = String(raw || "").trim();
+            if (!cleaned) return "";
+            const digits = cleaned.replace(/[^\d+]/g, "");
+            if (digits.startsWith("+91") && digits.length === 13) {
                 return `+91 ${digits.slice(3, 8)} ${digits.slice(8)}`;
             }
             return digits || cleaned;
         }
 
         function slugifyBuildingName(name) {
-            return String(name || 'Building')
+            return String(name || "Building")
                 .trim()
-                .replace(/[^a-zA-Z0-9\s-]/g, '')
-                .replace(/\s+/g, '-')
-                .replace(/-+/g, '-') || 'Building';
+                .replace(/[^a-zA-Z0-9\s-]/g, "")
+                .replace(/\s+/g, "-")
+                .replace(/-+/g, "-") || "Building";
         }
 
         function determineRouteAndBuilding() {
             const params = new URLSearchParams(window.location.search);
-            const pageParam = (params.get('page') || '').toLowerCase();
-            const buildingParam = params.get('building');
+            const pageParam = (params.get("page") || "").toLowerCase();
+            const buildingParam = params.get("building");
 
-            currentRoute = pageParam === 'admin' ? 'admin' : 'user';
+            currentRoute = pageParam === "admin" ? "admin" : "user";
 
             if (buildingParam) {
                 const slug = slugifyBuildingName(buildingParam);
@@ -1597,12 +1839,12 @@
                     selectedBuildingId = slug;
                 } else {
                     const matched = Object.values(buildingsMap).find(
-                        b => slugifyBuildingName(b.name).toLowerCase() === slug.toLowerCase()
+                        (b) => slugifyBuildingName(b.name).toLowerCase() === slug.toLowerCase()
                     );
                     if (matched) {
                         selectedBuildingId = matched.id;
                     } else {
-                        const readableName = buildingParam.replace(/-/g, ' ');
+                        const readableName = buildingParam.replace(/-/g, " ");
                         const baseBld = Object.values(buildingsMap)[0] || DEFAULT_BUILDINGS["Boys-Hostel-Block-A"];
                         buildingsMap[slug] = {
                             ...baseBld,
@@ -1624,7 +1866,7 @@
             }
             currentRoute = route;
 
-            if (route === 'user') {
+            if (route === "user") {
                 publishUserPresence(true, 1);
                 registerOrRefreshDeviceScan(true);
             } else {
@@ -1632,15 +1874,15 @@
             }
 
             try {
-                if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                if (window.location.protocol === "http:" || window.location.protocol === "https:") {
                     const url = new URL(window.location.href);
-                    url.searchParams.set('page', route);
-                    if (route === 'user') {
-                        url.searchParams.set('building', selectedBuildingId);
+                    url.searchParams.set("page", route);
+                    if (route === "user") {
+                        url.searchParams.set("building", selectedBuildingId);
                     } else {
-                        url.searchParams.delete('building');
+                        url.searchParams.delete("building");
                     }
-                    window.history.replaceState({}, '', url.toString());
+                    window.history.replaceState({}, "", url.toString());
                 }
             } catch (e) {}
 
@@ -1648,27 +1890,27 @@
         };
 
         function renderActiveView() {
-            const userView = document.getElementById('user-view');
-            const adminView = document.getElementById('admin-view');
-            const authGate = document.getElementById('admin-auth-gate');
+            const userView = document.getElementById("user-view");
+            const adminView = document.getElementById("admin-view");
+            const authGate = document.getElementById("admin-auth-gate");
 
-            if (currentRoute === 'admin') {
+            if (currentRoute === "admin") {
                 if (!isAdminAuthenticated) {
-                    adminView.classList.add('hidden');
-                    userView.classList.remove('hidden');
+                    adminView.classList.add("hidden");
+                    userView.classList.remove("hidden");
                     renderUserEmergencyScreen();
                     openAdminAuthGate();
                     return;
                 }
 
-                authGate.classList.add('hidden');
-                userView.classList.add('hidden');
-                adminView.classList.remove('hidden');
+                authGate.classList.add("hidden");
+                userView.classList.add("hidden");
+                adminView.classList.remove("hidden");
                 renderAdminDashboard();
             } else {
-                authGate.classList.add('hidden');
-                adminView.classList.add('hidden');
-                userView.classList.remove('hidden');
+                authGate.classList.add("hidden");
+                adminView.classList.add("hidden");
+                userView.classList.remove("hidden");
                 renderUserEmergencyScreen();
             }
         }
@@ -1676,7 +1918,7 @@
         async function reverseGeocodeCoords(lat, lng) {
             try {
                 const resp = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`, {
-                    headers: { 'Accept': 'application/json' }
+                    headers: { "Accept": "application/json" }
                 });
                 if (!resp.ok) return null;
                 const data = await resp.json();
@@ -1687,7 +1929,7 @@
                         a.city || a.town || a.village || a.county,
                         a.state
                     ].filter(Boolean);
-                    return parts.join(', ') || data.display_name || null;
+                    return parts.join(", ") || data.display_name || null;
                 }
             } catch (e) {}
             return null;
@@ -1695,92 +1937,94 @@
 
         function loadLocalFallbackState() {
             try {
-                const rawBuildings = localStorage.getItem('help2am_buildings_v8');
-                const rawLogs = localStorage.getItem('help2am_logs_v8');
+                const rawBuildings = localStorage.getItem(STORAGE_BUILDINGS_KEY);
+                const rawLogs = localStorage.getItem(STORAGE_LOGS_KEY);
+                const rawConfig = localStorage.getItem(STORAGE_CONFIG_KEY);
                 buildingsMap = rawBuildings ? JSON.parse(rawBuildings) : { ...DEFAULT_BUILDINGS };
                 historyLogs = rawLogs ? JSON.parse(rawLogs) : [];
+                appConfig = rawConfig ? JSON.parse(rawConfig) : { publicBaseUrl: DEFAULT_GITHUB_BASE_URL };
                 seenEventSignatures = new Set(
                     historyLogs.map((l) => l.eventId || `${l.category}_${l.timestampMs}_${l.action}`)
                 );
             } catch (e) {
                 buildingsMap = { ...DEFAULT_BUILDINGS };
                 historyLogs = [];
+                appConfig = { publicBaseUrl: DEFAULT_GITHUB_BASE_URL };
                 seenEventSignatures = new Set();
             }
         }
 
         function saveLocalFallbackState() {
             try {
-                localStorage.setItem('help2am_buildings_v8', JSON.stringify(buildingsMap));
-                localStorage.setItem('help2am_logs_v8', JSON.stringify(historyLogs));
+                localStorage.setItem(STORAGE_BUILDINGS_KEY, JSON.stringify(buildingsMap));
+                localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(historyLogs));
+                localStorage.setItem(STORAGE_CONFIG_KEY, JSON.stringify(appConfig));
             } catch (e) {}
         }
 
-        window.addEventListener('storage', (e) => {
+        window.addEventListener("storage", (e) => {
             if (e.key === LIVE_RELAY_STORAGE_KEY && e.newValue) {
-                try {
-                    handleIncomingCloudPayload(JSON.parse(e.newValue));
-                } catch (err) {}
-            } else if (e.key === 'help2am_buildings_v8' || e.key === 'help2am_logs_v8') {
+                try { handleIncomingCloudPayload(JSON.parse(e.newValue)); } catch (err) {}
+            } else if (e.key === STORAGE_BUILDINGS_KEY || e.key === STORAGE_LOGS_KEY) {
                 loadLocalFallbackState();
                 updateCountersUI();
-                if (currentRoute === 'user') renderUserEmergencyScreen();
-                if (currentRoute === 'admin' && isAdminAuthenticated) renderAdminDashboard();
+                if (currentRoute === "user") renderUserEmergencyScreen();
+                if (currentRoute === "admin" && isAdminAuthenticated) renderAdminDashboard();
             }
         });
 
         function renderUserEmergencyScreen() {
             const b = getActiveBuilding();
-            document.getElementById('user-building-title').textContent = b.name;
+            document.getElementById("user-building-title").textContent = b.name;
 
-            document.getElementById('user-link-guard').href = `tel:${b.guard}`;
-            document.getElementById('user-guard-name').textContent = b.guardName;
-            document.getElementById('user-guard-num').textContent = formatPhoneDisplay(b.guard);
+            document.getElementById("user-link-guard").href = `tel:${b.guard}`;
+            document.getElementById("user-guard-name").textContent = b.guardName;
+            document.getElementById("user-guard-num").textContent = formatPhoneDisplay(b.guard);
 
-            document.getElementById('user-link-gate').href = `tel:${b.gate}`;
-            document.getElementById('user-gate-name').textContent = b.gateName;
-            document.getElementById('user-gate-num').textContent = formatPhoneDisplay(b.gate);
+            document.getElementById("user-link-gate").href = `tel:${b.gate}`;
+            document.getElementById("user-gate-name").textContent = b.gateName;
+            document.getElementById("user-gate-num").textContent = formatPhoneDisplay(b.gate);
 
-            document.getElementById('user-link-auth').href = `tel:${b.auth}`;
-            document.getElementById('user-auth-name').textContent = b.authName;
-            document.getElementById('user-auth-num').textContent = formatPhoneDisplay(b.auth);
+            document.getElementById("user-link-auth").href = `tel:${b.auth}`;
+            document.getElementById("user-auth-name").textContent = b.authName;
+            document.getElementById("user-auth-num").textContent = formatPhoneDisplay(b.auth);
         }
 
         // =========================================================================
-        // 6. CALL REDIRECTION & SHARE HANDLERS
+        // 7. CALL REDIRECTION & SHARE HANDLERS
         // =========================================================================
         window.handleUserCall = function(event, contactType) {
             if (event) event.preventDefault();
             if (navigator.vibrate) navigator.vibrate([50, 30, 50]);
             const b = getActiveBuilding();
 
-            let label = '';
-            let phone = '';
+            let label = "";
+            let phone = "";
 
-            if (contactType === 'guard') {
+            if (contactType === "guard") {
                 label = b.guardName;
                 phone = b.guard;
-            } else if (contactType === 'gate') {
+            } else if (contactType === "gate") {
                 label = b.gateName;
                 phone = b.gate;
-            } else if (contactType === 'authority') {
+            } else if (contactType === "authority") {
                 label = b.authName;
                 phone = b.auth;
-            } else if (contactType === 'police_112') {
-                label = 'Police / National SOS';
-                phone = '112';
-            } else if (contactType === 'ambulance_108') {
-                label = 'Ambulance Emergency';
-                phone = '108';
-            } else if (contactType === 'women_1091') {
-                label = 'Women Safety Helpline';
-                phone = '1091';
+            } else if (contactType === "police_112") {
+                label = "Police / National SOS";
+                phone = "112";
+            } else if (contactType === "ambulance_108") {
+                label = "Ambulance Emergency";
+                phone = "108";
+            } else if (contactType === "women_1091") {
+                label = "Women Safety Helpline";
+                phone = "1091";
             }
 
             showToast(`Calling ${label} (${phone})...`);
 
             const createdEntry = recordEvent({
-                category: 'CALL',
+                category: "CALL",
                 action: `Called ${label} (${phone})`,
                 buildingId: b.id,
                 buildingName: b.name,
@@ -1793,7 +2037,7 @@
             });
 
             try {
-                localStorage.setItem('help2am_pending_call_flush', JSON.stringify(createdEntry));
+                localStorage.setItem("help2am_pending_call_flush", JSON.stringify(createdEntry));
             } catch (e) {}
 
             setTimeout(() => {
@@ -1806,15 +2050,15 @@
             const b = getActiveBuilding();
             const mapsUrl = userCoords && userCoords.lat && userCoords.lng
                 ? `https://maps.google.com/?q=${encodeURIComponent(`${userCoords.lat},${userCoords.lng}`)}`
-                : '';
+                : "";
             const gpsText = userCoords && userCoords.lat && userCoords.lng
-                ? `${userCoords.lat}, ${userCoords.lng}${userCoords.placeName ? ` (${userCoords.placeName})` : ''}${mapsUrl ? ` - ${mapsUrl}` : ''}`
-                : 'Location permission not yet granted';
+                ? `${userCoords.lat}, ${userCoords.lng}${userCoords.placeName ? ` (${userCoords.placeName})` : ""}${mapsUrl ? ` - ${mapsUrl}` : ""}`
+                : "Location permission not yet granted";
 
             const message = `EMERGENCY ALERT (Help at 2 AM) at ${b.name}. Guard: ${b.guard} (${b.guardName}). Device: ${deviceShortToken} (${detectedPlatformLabel}). Live GPS: ${gpsText}`;
 
             recordEvent({
-                category: 'CALL',
+                category: "CALL",
                 action: `Shared Emergency GPS via ${channel.toUpperCase()} (${b.name})`,
                 buildingId: b.id,
                 buildingName: b.name,
@@ -1826,10 +2070,10 @@
                 isp: detectedNetworkISP
             });
 
-            if (channel === 'whatsapp') {
-                window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
+            if (channel === "whatsapp") {
+                window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener");
                 showToast("Opening WhatsApp with building & GPS details...");
-            } else if (channel === 'sms') {
+            } else if (channel === "sms") {
                 window.location.href = `sms:?body=${encodeURIComponent(message)}`;
                 showToast("Opening SMS app with emergency details...");
             } else {
@@ -1838,10 +2082,41 @@
             }
         };
 
-        function persistBuildingToDB(buildingObj) {
-            buildingsMap[buildingObj.id] = buildingObj;
+        // =========================================================================
+        // 8. PERMANENT BUILDING PERSISTENCE, BACKUP/RESTORE & ADMIN CONTROLS
+        // =========================================================================
+        async function persistAllBuildingsToCloud(customSuccessToast) {
             saveLocalFallbackState();
-            publishRetainedCloudRecord('buildings', buildingObj.id, buildingObj);
+
+            const envelope = { type: "BUILDINGS_SYNC", buildings: buildingsMap };
+            try { if (liveBroadcastChannel) liveBroadcastChannel.postMessage(envelope); } catch (e) {}
+            try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, JSON.stringify(envelope)); } catch (e) {}
+            if (mqttClient && mqttConnected) {
+                try {
+                    mqttClient.publish(`${CLOUD_NAMESPACE}/buildings/sync_all`, JSON.stringify({ buildings: buildingsMap }), { retain: false, qos: 1 });
+                } catch (e) {}
+            }
+
+            const baseInput = document.getElementById("admin-base-url");
+            if (baseInput && baseInput.value.trim().startsWith("http")) {
+                appConfig.publicBaseUrl = baseInput.value.trim().split("?")[0];
+            }
+
+            const res = await postToGoogleCloud({
+                action: "saveBuildings",
+                buildings: buildingsMap,
+                config: appConfig
+            });
+
+            if (res && res.ok) {
+                const timeStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+                updateCloudDBBadge(true, `CLOUD DB SAVED • ${timeStr}`);
+                if (customSuccessToast) showToast(customSuccessToast);
+                if (!cloudSheetUrl) fetchStateFromGoogleCloud(false);
+            } else {
+                updateCloudDBBadge(false, "OFFLINE CACHE ONLY");
+                showToast("Saved to browser — check internet to sync to Google Cloud.");
+            }
         }
 
         function renderAdminDashboard() {
@@ -1854,22 +2129,26 @@
         }
 
         function populateBuildingSelectors() {
-            const adminSelect = document.getElementById('admin-building-select');
-            const filterSelect = document.getElementById('history-building-filter');
+            const adminSelect = document.getElementById("admin-building-select");
+            const filterSelect = document.getElementById("history-building-filter");
+            const inlineCount = document.getElementById("building-count-inline");
             if (!adminSelect || !filterSelect) return;
-            const prevFilter = filterSelect.value || 'ALL';
+            const prevFilter = filterSelect.value || "ALL";
 
-            adminSelect.innerHTML = '';
+            const allBuildings = Object.values(buildingsMap);
+            if (inlineCount) inlineCount.textContent = String(allBuildings.length);
+
+            adminSelect.innerHTML = "";
             filterSelect.innerHTML = '<option value="ALL">All Buildings</option>';
 
-            Object.values(buildingsMap).forEach((b) => {
-                const opt1 = document.createElement('option');
+            allBuildings.forEach((b) => {
+                const opt1 = document.createElement("option");
                 opt1.value = b.id;
                 opt1.textContent = `${b.name} (${b.id})`;
                 if (b.id === selectedBuildingId) opt1.selected = true;
                 adminSelect.appendChild(opt1);
 
-                const opt2 = document.createElement('option');
+                const opt2 = document.createElement("option");
                 opt2.value = b.id;
                 opt2.textContent = b.name;
                 filterSelect.appendChild(opt2);
@@ -1885,13 +2164,13 @@
 
         function loadSelectedBuildingIntoAdminForm() {
             const b = getActiveBuilding();
-            const nameInput = document.getElementById('admin-building-name-input');
-            const guardName = document.getElementById('edit-guard-name');
-            const guardNum = document.getElementById('edit-guard-num');
-            const gateName = document.getElementById('edit-gate-name');
-            const gateNum = document.getElementById('edit-gate-num');
-            const authName = document.getElementById('edit-auth-name');
-            const authNum = document.getElementById('edit-auth-num');
+            const nameInput = document.getElementById("admin-building-name-input");
+            const guardName = document.getElementById("edit-guard-name");
+            const guardNum = document.getElementById("edit-guard-num");
+            const gateName = document.getElementById("edit-gate-name");
+            const gateNum = document.getElementById("edit-gate-num");
+            const authName = document.getElementById("edit-auth-name");
+            const authNum = document.getElementById("edit-auth-num");
 
             if (nameInput) nameInput.value = b.name;
             if (guardName) guardName.value = b.guardName;
@@ -1905,11 +2184,13 @@
         }
 
         function buildBuildingOnlyURL(buildingName) {
-            const rawBase = document.getElementById('admin-base-url').value.trim() || window.location.href.split('?')[0];
-            const cleanBase = rawBase.split('?')[0];
+            const baseInput = document.getElementById("admin-base-url");
+            const typedBase = baseInput ? baseInput.value.trim() : "";
+            const fallbackBase = appConfig.publicBaseUrl || (window.location.href.startsWith("http") ? window.location.href.split("?")[0] : DEFAULT_GITHUB_BASE_URL);
+            const cleanBase = (typedBase || fallbackBase).split("?")[0];
             const slug = slugifyBuildingName(buildingName);
             const params = new URLSearchParams({
-                page: 'user',
+                page: "user",
                 building: slug
             });
             return `${cleanBase}?${params.toString()}`;
@@ -1921,43 +2202,44 @@
                 hash ^= str.charCodeAt(i);
                 hash += (hash << 1) + (hash << 4) + (hash << 7) + (hash << 8) + (hash << 24);
             }
-            return (hash >>> 0).toString(16).toUpperCase().padStart(8, '0');
+            return (hash >>> 0).toString(16).toUpperCase().padStart(8, "0");
         }
 
         window.previewBuildingQR = function() {
-            const draftName = document.getElementById('admin-building-name-input').value.trim() || getActiveBuilding().name;
+            updateBaseUrlWarning();
+            const draftName = document.getElementById("admin-building-name-input").value.trim() || getActiveBuilding().name;
             generateBuildingOnlyQR(draftName);
         };
 
         function generateBuildingOnlyQR(buildingName) {
             const url = buildBuildingOnlyURL(buildingName);
-            const urlBox = document.getElementById('qr-encoded-url-box');
-            const fpBox = document.getElementById('qr-fingerprint');
+            const urlBox = document.getElementById("qr-encoded-url-box");
+            const fpBox = document.getElementById("qr-fingerprint");
 
             if (urlBox) urlBox.textContent = url;
             if (fpBox) fpBox.textContent = `#BLD-${computeSimpleHash(slugifyBuildingName(buildingName)).slice(0, 6)}`;
 
-            const canvas = document.getElementById('qr-canvas');
-            if (canvas && typeof QRious !== 'undefined') {
+            const canvas = document.getElementById("qr-canvas");
+            if (canvas && typeof QRious !== "undefined") {
                 new QRious({
                     element: canvas,
                     value: url,
                     size: 180,
-                    background: '#FFFFFF',
-                    foreground: '#090D16',
-                    level: 'M'
+                    background: "#FFFFFF",
+                    foreground: "#090D16",
+                    level: "M"
                 });
             }
         }
 
         window.promptNewBuilding = function() {
-            const box = document.getElementById('new-building-box');
-            box.classList.remove('hidden');
-            document.getElementById('new-building-input').focus();
+            const box = document.getElementById("new-building-box");
+            box.classList.remove("hidden");
+            document.getElementById("new-building-input").focus();
         };
 
-        window.createNewBuilding = function() {
-            const input = document.getElementById('new-building-input');
+        window.createNewBuilding = async function() {
+            const input = document.getElementById("new-building-input");
             const rawName = input.value.trim();
             if (!rawName) {
                 showToast("Enter a building name first");
@@ -1966,7 +2248,7 @@
             const slug = slugifyBuildingName(rawName);
             const current = getActiveBuilding();
 
-            const newBuilding = {
+            buildingsMap[slug] = {
                 id: slug,
                 name: rawName,
                 guardName: current.guardName,
@@ -1978,25 +2260,24 @@
             };
 
             selectedBuildingId = slug;
-            persistBuildingToDB(newBuilding);
+            input.value = "";
+            document.getElementById("new-building-box").classList.add("hidden");
+            renderAdminDashboard();
+
+            await persistAllBuildingsToCloud(`Saved "${rawName}" permanently to Google Cloud & Sheet!`);
 
             recordEvent({
-                category: 'ADMIN',
-                action: `[${AUTHORIZED_DEV_USERNAME}] Created New Building QR: ${rawName}`,
+                category: "ADMIN",
+                action: `[${AUTHORIZED_DEV_USERNAME}] Created Permanent Building QR: ${rawName}`,
                 buildingId: slug,
                 buildingName: rawName,
-                targetLabel: 'New QR Generated',
-                phone: '-'
+                targetLabel: "Saved in Google Cloud",
+                phone: "-"
             });
-
-            input.value = '';
-            document.getElementById('new-building-box').classList.add('hidden');
-            renderAdminDashboard();
-            showToast(`Created building "${rawName}" with its own unique QR!`);
         };
 
-        window.renameCurrentBuilding = function() {
-            const newName = document.getElementById('admin-building-name-input').value.trim();
+        window.renameCurrentBuilding = async function() {
+            const newName = document.getElementById("admin-building-name-input").value.trim();
             if (!newName) {
                 showToast("Building name cannot be empty");
                 return;
@@ -2012,74 +2293,158 @@
 
             if (newSlug !== oldBuilding.id) {
                 delete buildingsMap[oldBuilding.id];
-                publishRetainedCloudRecord('buildings', oldBuilding.id, null);
             }
 
+            buildingsMap[newSlug] = updatedBuilding;
             selectedBuildingId = newSlug;
-            persistBuildingToDB(updatedBuilding);
+            renderAdminDashboard();
+
+            await persistAllBuildingsToCloud(`Renamed to "${newName}" & saved permanently to Google Cloud!`);
 
             recordEvent({
-                category: 'ADMIN',
+                category: "ADMIN",
                 action: `[${AUTHORIZED_DEV_USERNAME}] Renamed Building to "${newName}" (QR Updated)`,
                 buildingId: newSlug,
                 buildingName: newName,
-                targetLabel: 'Building QR Updated',
-                phone: '-'
+                targetLabel: "Building QR Updated",
+                phone: "-"
             });
+        };
 
+        window.deleteCurrentBuilding = async function() {
+            const allKeys = Object.keys(buildingsMap);
+            if (allKeys.length <= 1) {
+                showToast("At least 1 active building must remain.");
+                return;
+            }
+            const target = getActiveBuilding();
+            delete buildingsMap[target.id];
+            selectedBuildingId = Object.keys(buildingsMap)[0];
             renderAdminDashboard();
-            showToast(`Building renamed to "${newName}" — New QR generated!`);
+
+            await persistAllBuildingsToCloud(`Deleted "${target.name}" from Google Cloud.`);
+
+            recordEvent({
+                category: "ADMIN",
+                action: `[${AUTHORIZED_DEV_USERNAME}] Deleted Building: ${target.name}`,
+                buildingId: target.id,
+                buildingName: target.name,
+                targetLabel: "Building Removed",
+                phone: "-"
+            });
         };
 
         window.applyQuickTestToBuilding = function() {
-            const raw = document.getElementById('admin-quick-test-num').value.trim();
-            const clean = raw.replace(/[^\d+]/g, '');
+            const raw = document.getElementById("admin-quick-test-num").value.trim();
+            const clean = raw.replace(/[^\d+]/g, "");
             if (!clean || clean.length < 5) {
                 showToast("Enter a valid test phone number first");
                 return;
             }
-            document.getElementById('edit-guard-num').value = clean;
-            document.getElementById('edit-gate-num').value = clean;
-            document.getElementById('edit-auth-num').value = clean;
-            saveBuildingContacts(new Event('submit'), `[${AUTHORIZED_DEV_USERNAME}] Applied Test Number (${clean})`);
+            document.getElementById("edit-guard-num").value = clean;
+            document.getElementById("edit-gate-num").value = clean;
+            document.getElementById("edit-auth-num").value = clean;
+            saveBuildingContacts(new Event("submit"), `[${AUTHORIZED_DEV_USERNAME}] Applied Test Number (${clean})`);
         };
 
-        window.saveBuildingContacts = function(event, customAuditMsg) {
+        window.saveBuildingContacts = async function(event, customAuditMsg) {
             if (event) event.preventDefault();
             const b = getActiveBuilding();
 
             const updated = {
                 ...b,
-                guardName: document.getElementById('edit-guard-name').value.trim() || b.guardName,
-                guard: document.getElementById('edit-guard-num').value.replace(/[^\d+]/g, '') || b.guard,
-                gateName: document.getElementById('edit-gate-name').value.trim() || b.gateName,
-                gate: document.getElementById('edit-gate-num').value.replace(/[^\d+]/g, '') || b.gate,
-                authName: document.getElementById('edit-auth-name').value.trim() || b.authName,
-                auth: document.getElementById('edit-auth-num').value.replace(/[^\d+]/g, '') || b.auth
+                guardName: document.getElementById("edit-guard-name").value.trim() || b.guardName,
+                guard: document.getElementById("edit-guard-num").value.replace(/[^\d+]/g, "") || b.guard,
+                gateName: document.getElementById("edit-gate-name").value.trim() || b.gateName,
+                gate: document.getElementById("edit-gate-num").value.replace(/[^\d+]/g, "") || b.gate,
+                authName: document.getElementById("edit-auth-name").value.trim() || b.authName,
+                auth: document.getElementById("edit-auth-num").value.replace(/[^\d+]/g, "") || b.auth
             };
 
-            persistBuildingToDB(updated);
+            buildingsMap[updated.id] = updated;
             generateBuildingOnlyQR(updated.name);
 
+            await persistAllBuildingsToCloud("Contacts saved permanently to Google Cloud & Sheet! (QR Unchanged)");
+
             recordEvent({
-                category: 'ADMIN',
+                category: "ADMIN",
                 action: customAuditMsg || `[${AUTHORIZED_DEV_USERNAME}] Updated Contacts for ${updated.name} (QR Unchanged)`,
                 buildingId: updated.id,
                 buildingName: updated.name,
                 targetLabel: `${updated.guardName}: ${updated.guard}`,
                 phone: updated.guard
             });
+        };
 
-            showToast("Contacts pushed live to all remote devices! (QR stayed identical)");
+        window.exportBuildingsJSON = function() {
+            const backupPayload = {
+                exportedAt: new Date().toISOString(),
+                app: "Help at 2 AM",
+                publicBaseUrl: appConfig.publicBaseUrl || "",
+                buildings: buildingsMap
+            };
+            const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `HelpAt2AM_Buildings_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(`Exported ${Object.keys(buildingsMap).length} buildings to JSON backup!`);
+        };
+
+        window.triggerImportBuildingsJSON = function() {
+            const input = document.getElementById("import-buildings-file");
+            if (input) {
+                input.value = "";
+                input.click();
+            }
+        };
+
+        window.handleImportBuildingsJSON = function(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                try {
+                    const parsed = JSON.parse(String(e.target.result || "{}"));
+                    const imported = parsed.buildings || parsed;
+                    if (!imported || typeof imported !== "object" || Object.keys(imported).length === 0) {
+                        showToast("Invalid JSON backup file.");
+                        return;
+                    }
+                    buildingsMap = { ...buildingsMap, ...imported };
+                    if (parsed.publicBaseUrl && parsed.publicBaseUrl.startsWith("http")) {
+                        appConfig.publicBaseUrl = parsed.publicBaseUrl;
+                        syncBaseUrlInputFromConfig();
+                    }
+                    selectedBuildingId = Object.keys(buildingsMap)[0];
+                    renderAdminDashboard();
+                    await persistAllBuildingsToCloud(`Restored ${Object.keys(imported).length} buildings & saved to Google Cloud!`);
+                } catch (err) {
+                    showToast("Could not read JSON file.");
+                }
+            };
+            reader.readAsText(file);
+        };
+
+        window.toggleExhibitionFullscreen = function() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {
+                    showToast("Press F11 on your keyboard for Fullscreen Exhibition mode.");
+                });
+            } else {
+                document.exitFullscreen().catch(() => {});
+            }
         };
 
         window.openUserPreviewForSelectedBuilding = function() {
-            if (window.location.protocol === 'blob:') {
-                switchRoute('user', selectedBuildingId);
+            if (window.location.protocol === "blob:" || window.location.protocol === "file:") {
+                switchRoute("user", selectedBuildingId);
                 return;
             }
             const url = buildBuildingOnlyURL(getActiveBuilding().name);
-            window.open(url, '_blank');
+            window.open(url, "_blank");
         };
 
         window.copyBuildingUserLink = function() {
@@ -2090,70 +2455,70 @@
 
         window.downloadBuildingPoster = function() {
             const b = getActiveBuilding();
-            const qrCanvas = document.getElementById('qr-canvas');
+            const qrCanvas = document.getElementById("qr-canvas");
             if (!qrCanvas) return;
 
-            const poster = document.createElement('canvas');
+            const poster = document.createElement("canvas");
             const W = 720, H = 960;
             poster.width = W;
             poster.height = H;
-            const ctx = poster.getContext('2d');
+            const ctx = poster.getContext("2d");
 
-            ctx.fillStyle = '#090D16';
+            ctx.fillStyle = "#090D16";
             ctx.fillRect(0, 0, W, H);
 
-            ctx.fillStyle = '#DC2626';
+            ctx.fillStyle = "#DC2626";
             ctx.fillRect(0, 0, W, 150);
 
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = '900 46px Inter, Arial, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('HELP AT 2 AM', W / 2, 68);
+            ctx.fillStyle = "#FFFFFF";
+            ctx.font = "900 46px Inter, Arial, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("HELP AT 2 AM", W / 2, 68);
 
-            ctx.fillStyle = '#FEE2E2';
-            ctx.font = '700 21px Inter, Arial, sans-serif';
-            ctx.fillText('SCAN FOR INSTANT EMERGENCY CALLS', W / 2, 114);
+            ctx.fillStyle = "#FEE2E2";
+            ctx.font = "700 21px Inter, Arial, sans-serif";
+            ctx.fillText("SCAN FOR INSTANT EMERGENCY CALLS", W / 2, 114);
 
-            ctx.fillStyle = '#1E293B';
+            ctx.fillStyle = "#1E293B";
             ctx.beginPath();
             ctx.roundRect(60, 180, W - 120, 72, 16);
             ctx.fill();
 
-            ctx.fillStyle = '#FBBF24';
-            ctx.font = '900 26px Inter, Arial, sans-serif';
+            ctx.fillStyle = "#FBBF24";
+            ctx.font = "900 26px Inter, Arial, sans-serif";
             ctx.fillText(b.name.toUpperCase(), W / 2, 225);
 
             const cardSize = 420;
             const cardX = (W - cardSize) / 2;
             const cardY = 285;
-            ctx.fillStyle = '#FFFFFF';
+            ctx.fillStyle = "#FFFFFF";
             ctx.beginPath();
             ctx.roundRect(cardX, cardY, cardSize, cardSize, 28);
             ctx.fill();
 
             ctx.drawImage(qrCanvas, cardX + 35, cardY + 35, 350, 350);
 
-            ctx.fillStyle = '#E2E8F0';
-            ctx.font = '800 22px Inter, Arial, sans-serif';
-            ctx.fillText('ONE-TAP DIRECT GUARD & AUTHORITY DIAL', W / 2, 765);
+            ctx.fillStyle = "#E2E8F0";
+            ctx.font = "800 22px Inter, Arial, sans-serif";
+            ctx.fillText("ONE-TAP DIRECT GUARD & AUTHORITY DIAL", W / 2, 765);
 
-            ctx.fillStyle = '#94A3B8';
-            ctx.font = '600 18px Inter, Arial, sans-serif';
-            ctx.fillText('No App Install • No Login • Live GPS Sharing', W / 2, 805);
+            ctx.fillStyle = "#94A3B8";
+            ctx.font = "600 18px Inter, Arial, sans-serif";
+            ctx.fillText("No App Install • No Login • Live GPS Sharing", W / 2, 805);
 
-            ctx.fillStyle = '#EF4444';
-            ctx.font = '800 20px Inter, Arial, sans-serif';
-            ctx.fillText('NATIONAL SOS: 112   •   AMBULANCE: 108   •   WOMEN: 1091', W / 2, 895);
+            ctx.fillStyle = "#EF4444";
+            ctx.font = "800 20px Inter, Arial, sans-serif";
+            ctx.fillText("NATIONAL SOS: 112   •   AMBULANCE: 108   •   WOMEN: 1091", W / 2, 895);
 
-            const link = document.createElement('a');
+            const link = document.createElement("a");
             link.download = `HelpAt2AM_${b.id}_QR.png`;
-            link.href = poster.toDataURL('image/png');
+            link.href = poster.toDataURL("image/png");
             link.click();
             showToast(`Downloaded QR Poster for ${b.name}`);
         };
 
         // =========================================================================
-        // 7. COUNTERS: BOTH "USERS JOINED" & "TOTAL USERS" SYNCHRONIZED LIVE
+        // 9. COUNTERS & TELEMETRY FEED
         // =========================================================================
         function getConnectedUsersCount() {
             return livePresenceMap.size;
@@ -2163,7 +2528,7 @@
             const uniqueVisitors = new Set();
             let fallbackScanCount = 0;
             for (const item of historyLogs) {
-                if (item.category === 'SCAN') {
+                if (item.category === "SCAN") {
                     if (item.visitorId) {
                         uniqueVisitors.add(item.visitorId);
                     } else {
@@ -2177,59 +2542,57 @@
         function updateCountersUI() {
             const connectedCount = getConnectedUsersCount();
             const totalUsersCount = getTotalUsersCount();
-            const callCount = historyLogs.filter(l => l.category === 'CALL').length;
+            const callCount = historyLogs.filter((l) => l.category === "CALL").length;
 
-            const userCountText = document.getElementById('user-joined-count-text');
+            const userCountText = document.getElementById("user-joined-count-text");
             if (userCountText) {
-                userCountText.textContent = `${connectedCount} ${connectedCount === 1 ? 'User' : 'Users'} Joined`;
+                userCountText.textContent = `${connectedCount} ${connectedCount === 1 ? "User" : "Users"} Joined`;
             }
 
-            const adminJoinedHeader = document.getElementById('admin-users-joined-count');
+            const adminJoinedHeader = document.getElementById("admin-users-joined-count");
             if (adminJoinedHeader) {
-                adminJoinedHeader.textContent = `${connectedCount} ${connectedCount === 1 ? 'User' : 'Users'} Joined`;
+                adminJoinedHeader.textContent = `${connectedCount} ${connectedCount === 1 ? "User" : "Users"} Joined`;
             }
-            const adminJoinedKpi = document.getElementById('stat-users-joined');
+            const adminJoinedKpi = document.getElementById("stat-users-joined");
             if (adminJoinedKpi) {
                 adminJoinedKpi.textContent = String(connectedCount);
             }
 
-            const adminTotalUsersHeader = document.getElementById('admin-total-users-count');
-            if (adminTotalUsersHeader) {
-                adminTotalUsersHeader.textContent = `${totalUsersCount} ${totalUsersCount === 1 ? 'Total User' : 'Total Users'}`;
-            }
-            const adminTotalUsersKpi = document.getElementById('stat-total-users');
+            const adminTotalUsersKpi = document.getElementById("stat-total-users");
             if (adminTotalUsersKpi) {
                 adminTotalUsersKpi.textContent = String(totalUsersCount);
             }
 
-            const liveCounterBadge = document.getElementById('admin-live-counter-badge');
+            const liveCounterBadge = document.getElementById("admin-live-counter-badge");
             if (liveCounterBadge) {
                 liveCounterBadge.textContent = `${connectedCount} Joined • ${totalUsersCount} Total Users • ${callCount} Calls`;
             }
         }
 
-        function upsertHistoryEntryLive(entry) {
+        function upsertHistoryEntryLive(entry, skipRerender = false) {
             if (!entry) return false;
             const sig = entry.eventId || `${entry.category}_${entry.timestampMs}_${entry.action}`;
             if (seenEventSignatures.has(sig)) {
-                patchHistoryEntryLive(sig, entry);
+                patchHistoryEntryLive(sig, entry, skipRerender);
                 return false;
             }
             seenEventSignatures.add(sig);
             const normalized = { ...entry, eventId: sig };
             historyLogs.unshift(normalized);
             historyLogs.sort((a, b) => (b.timestampMs || 0) - (a.timestampMs || 0));
-            saveLocalFallbackState();
-            updateCountersUI();
 
-            if (currentRoute === 'admin' && isAdminAuthenticated) {
-                updateAdminKPIs();
-                renderHistoryFeed();
+            if (!skipRerender) {
+                saveLocalFallbackState();
+                updateCountersUI();
+                if (currentRoute === "admin" && isAdminAuthenticated) {
+                    updateAdminKPIs();
+                    renderHistoryFeed();
+                }
             }
             return true;
         }
 
-        function patchHistoryEntryLive(eventId, patch) {
+        function patchHistoryEntryLive(eventId, patch, skipRerender = false) {
             let changed = false;
             historyLogs = historyLogs.map((item) => {
                 const itemKey = item.eventId || `${item.category}_${item.timestampMs}_${item.action}`;
@@ -2239,10 +2602,10 @@
                 }
                 return item;
             });
-            if (changed) {
+            if (changed && !skipRerender) {
                 saveLocalFallbackState();
                 updateCountersUI();
-                if (currentRoute === 'admin' && isAdminAuthenticated) {
+                if (currentRoute === "admin" && isAdminAuthenticated) {
                     updateAdminKPIs();
                     renderHistoryFeed();
                 }
@@ -2255,14 +2618,14 @@
             const entry = {
                 eventId: entryId,
                 timestampMs: now.getTime(),
-                timeFormatted: now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }),
-                dateFormatted: now.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' }),
+                timeFormatted: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }),
+                dateFormatted: now.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" }),
                 category,
                 action,
                 buildingId,
                 buildingName,
-                targetLabel: targetLabel || '-',
-                phone: phone || '-',
+                targetLabel: targetLabel || "-",
+                phone: phone || "-",
                 visitorId: visitorId || activeLiveVisitorId || null,
                 platform: platform || detectedPlatformLabel || null,
                 ipAddress: ipAddress || detectedPublicIP || null,
@@ -2271,43 +2634,44 @@
                 gpsAccuracy: userCoords && userCoords.accuracy ? `±${Math.round(userCoords.accuracy)}m` : null,
                 locationLabel: userCoords && userCoords.placeName ? userCoords.placeName : null,
                 isNewQrClick: Boolean(isNewQrClick),
-                extra: extra || ''
+                extra: extra || ""
             };
 
-            upsertHistoryEntryLive(entry);
+            upsertHistoryEntryLive(entry, false);
 
-            const bucket = category === 'SCAN' ? 'scans' : (category === 'CALL' ? 'calls' : 'dev');
-            publishRetainedCloudRecord(bucket, entryId, entry);
+            const bucket = category === "SCAN" ? "scans" : (category === "CALL" ? "calls" : "dev");
+            publishMqttLiveRecord(bucket, entryId, entry);
+            postToGoogleCloud({ action: "upsertLog", entry });
 
             return entry;
         }
 
         function updateAdminKPIs() {
-            const qrClicksCount = historyLogs.filter(l => l.category === 'SCAN').length;
-            const callCount = historyLogs.filter(l => l.category === 'CALL').length;
+            const qrClicksCount = historyLogs.filter((l) => l.category === "SCAN").length;
+            const callCount = historyLogs.filter((l) => l.category === "CALL").length;
 
-            document.getElementById('stat-buildings').textContent = Object.keys(buildingsMap).length;
-            document.getElementById('stat-calls').textContent = callCount;
-            document.getElementById('stat-scans').textContent = qrClicksCount;
-            document.getElementById('stat-edits').textContent = historyLogs.filter(l => l.category === 'ADMIN').length;
+            document.getElementById("stat-buildings").textContent = Object.keys(buildingsMap).length;
+            document.getElementById("stat-calls").textContent = callCount;
+            document.getElementById("stat-scans").textContent = qrClicksCount;
+            document.getElementById("stat-edits").textContent = historyLogs.filter((l) => l.category === "ADMIN").length;
 
-            const loginStat = document.getElementById('stat-logins');
+            const loginStat = document.getElementById("stat-logins");
             if (loginStat) {
-                loginStat.textContent = historyLogs.filter(l => l.category === 'DEV_LOGIN').length;
+                loginStat.textContent = historyLogs.filter((l) => l.category === "DEV_LOGIN").length;
             }
             updateCountersUI();
         }
 
         window.setUserFeedTab = function(tabName) {
-            activeUserFeedTab = tabName || 'USER_ALL';
-            document.querySelectorAll('[data-user-tab]').forEach((btn) => {
-                const isActive = btn.getAttribute('data-user-tab') === activeUserFeedTab;
-                btn.classList.toggle('bg-red-600', isActive);
-                btn.classList.toggle('text-white', isActive);
-                btn.classList.toggle('border-red-500', isActive);
-                btn.classList.toggle('bg-slate-900', !isActive);
-                btn.classList.toggle('text-slate-300', !isActive);
-                btn.classList.toggle('border-slate-700', !isActive);
+            activeUserFeedTab = tabName || "USER_ALL";
+            document.querySelectorAll("[data-user-tab]").forEach((btn) => {
+                const isActive = btn.getAttribute("data-user-tab") === activeUserFeedTab;
+                btn.classList.toggle("bg-red-600", isActive);
+                btn.classList.toggle("text-white", isActive);
+                btn.classList.toggle("border-red-500", isActive);
+                btn.classList.toggle("bg-slate-900", !isActive);
+                btn.classList.toggle("text-slate-300", !isActive);
+                btn.classList.toggle("border-slate-700", !isActive);
             });
             renderHistoryFeed();
         };
@@ -2322,72 +2686,65 @@
             saveLocalFallbackState();
             updateCountersUI();
 
-            if (currentRoute === 'admin' && isAdminAuthenticated) {
+            if (currentRoute === "admin" && isAdminAuthenticated) {
                 updateAdminKPIs();
                 renderHistoryFeed();
             }
         }
 
-        window.clearUserLogs = function() {
-            const isUserRecord = (item) => item.category === 'SCAN' || item.category === 'CALL';
-
-            for (const item of historyLogs.filter(isUserRecord)) {
-                if (item.eventId) {
-                    const bucket = item.category === 'SCAN' ? 'scans' : 'calls';
-                    publishRetainedCloudRecord(bucket, item.eventId, null);
-                }
-            }
+        window.clearUserLogs = async function() {
+            const isUserRecord = (item) => item.category === "SCAN" || item.category === "CALL";
 
             try {
                 Object.keys(localStorage).forEach((k) => {
-                    if (k.startsWith('help2am_scan_entry_')) localStorage.removeItem(k);
+                    if (k.startsWith("help2am_scan_entry_")) localStorage.removeItem(k);
                 });
             } catch (e) {}
 
             applyScopedLogRemoval(isUserRecord);
-            broadcastScopedClear('CLEAR_USER_LOGS');
-            showToast("User logs cleared (Developer logs preserved).");
+            const envelope = { type: "CLEAR_USER_LOGS" };
+            try { if (liveBroadcastChannel) liveBroadcastChannel.postMessage(envelope); } catch (e) {}
+            try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, JSON.stringify(envelope)); } catch (e) {}
+            await postToGoogleCloud({ action: "clearLogs", scope: "USER" });
+            showToast("User logs cleared from Google Cloud (Developer logs preserved).");
         };
 
-        window.clearDeveloperLogs = function() {
-            const isDevRecord = (item) => item.category === 'DEV_LOGIN' || item.category === 'ADMIN';
-
-            for (const item of historyLogs.filter(isDevRecord)) {
-                if (item.eventId) {
-                    publishRetainedCloudRecord('dev', item.eventId, null);
-                }
-            }
+        window.clearDeveloperLogs = async function() {
+            const isDevRecord = (item) => item.category === "DEV_LOGIN" || item.category === "ADMIN";
 
             applyScopedLogRemoval(isDevRecord);
-            broadcastScopedClear('CLEAR_DEV_LOGS');
-            showToast("Developer login & edit logs cleared (User logs preserved).");
+            const envelope = { type: "CLEAR_DEV_LOGS" };
+            try { if (liveBroadcastChannel) liveBroadcastChannel.postMessage(envelope); } catch (e) {}
+            try { localStorage.setItem(LIVE_RELAY_STORAGE_KEY, JSON.stringify(envelope)); } catch (e) {}
+            await postToGoogleCloud({ action: "clearLogs", scope: "DEV" });
+            showToast("Developer logs cleared from Google Cloud (User logs preserved).");
         };
 
         window.exportHistoryCSV = function() {
             const rows = [
-                ['Category', 'Device ID', 'Platform', 'Public IP', 'ISP', 'Action', 'Building', 'Target', 'Phone', 'GPS', 'Location', 'Date', 'Time']
+                ["Category", "Device ID", "Platform", "Public IP", "ISP", "Action", "Building", "Target", "Phone", "GPS", "Location", "Date", "Time"]
             ];
             for (const item of historyLogs) {
                 rows.push([
-                    item.category || '',
-                    item.visitorId || '',
-                    item.platform || '',
-                    item.ipAddress || '',
-                    item.isp || '',
-                    item.action || '',
-                    item.buildingName || item.buildingId || '',
-                    item.targetLabel || '',
-                    item.phone || '',
-                    item.gps || '',
-                    item.locationLabel || '',
-                    item.dateFormatted || '',
-                    item.timeFormatted || ''
+                    item.category || "",
+                    item.visitorId || "",
+                    item.platform || "",
+                    item.ipAddress || "",
+                    item.isp || "",
+                    item.action || "",
+                    item.buildingName || item.buildingId || "",
+                    item.targetLabel || "",
+                    item.phone || "",
+                    item.gps || "",
+                    item.locationLabel || "",
+                    item.dateFormatted || "",
+                    item.timeFormatted || ""
                 ]);
             }
-            const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
             const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
+            const a = document.createElement("a");
             a.href = url;
             a.download = `HelpAt2AM_Global_Telemetry_${Date.now()}.csv`;
             a.click();
@@ -2397,75 +2754,75 @@
 
         function renderHistoryFeed() {
             if (!isAdminAuthenticated) return;
-            const userContainer = document.getElementById('user-activity-feed-list');
-            const devContainer = document.getElementById('developer-login-feed-list');
-            const filterSelect = document.getElementById('history-building-filter');
-            const buildingFilter = filterSelect ? (filterSelect.value || 'ALL') : 'ALL';
+            const userContainer = document.getElementById("user-activity-feed-list");
+            const devContainer = document.getElementById("developer-login-feed-list");
+            const filterSelect = document.getElementById("history-building-filter");
+            const buildingFilter = filterSelect ? (filterSelect.value || "ALL") : "ALL";
 
             if (userContainer) {
                 const userEvents = historyLogs.filter((item) => {
-                    const isUserCat = item.category === 'SCAN' || item.category === 'CALL';
+                    const isUserCat = item.category === "SCAN" || item.category === "CALL";
                     if (!isUserCat) return false;
-                    const matchesTab = activeUserFeedTab === 'USER_ALL' || item.category === activeUserFeedTab;
-                    const matchesBuilding = buildingFilter === 'ALL' || item.buildingId === buildingFilter;
+                    const matchesTab = activeUserFeedTab === "USER_ALL" || item.category === activeUserFeedTab;
+                    const matchesBuilding = buildingFilter === "ALL" || item.buildingId === buildingFilter;
                     return matchesTab && matchesBuilding;
                 });
 
                 if (userEvents.length === 0) {
                     userContainer.innerHTML = `
                         <div class="p-8 rounded-2xl bg-slate-900/70 border border-slate-800 text-center text-xs text-slate-400 leading-relaxed">
-                            Listening on Global Cloud Room (<span class="font-mono text-emerald-300">${escapeHTML(window.location.hostname || 'local')}</span>)... Anyone who scans your QR code from any distance will appear here automatically with their Device ID, Platform, Public IP, ISP, GPS location, and Call Redirections.
+                            Connected to Permanent Google Cloud & Google Sheets Database... Anyone who scans your QR code from any distance will appear here automatically with their Device ID, Platform, Public IP, ISP, GPS location, and Call Redirections.
                         </div>
                     `;
                 } else {
                     userContainer.innerHTML = userEvents.slice(0, 150).map((item) => {
-                        const isCall = item.category === 'CALL';
+                        const isCall = item.category === "CALL";
                         const isOnlineNow = item.visitorId && livePresenceMap.has(item.visitorId);
                         const badgeClass = isCall
-                            ? 'bg-red-500/20 text-red-300 border-red-500/40'
-                            : 'bg-sky-500/20 text-sky-300 border-sky-500/40';
-                        const badgeText = isCall ? 'CALL REDIRECTION' : 'USER RECORD';
+                            ? "bg-red-500/20 text-red-300 border-red-500/40"
+                            : "bg-sky-500/20 text-sky-300 border-sky-500/40";
+                        const badgeText = isCall ? "CALL REDIRECTION" : "USER RECORD";
 
                         const locText = item.locationLabel
-                            ? `${escapeHTML(item.locationLabel)}${item.gps ? ` • (${escapeHTML(item.gps)}${item.gpsAccuracy ? ` ${escapeHTML(item.gpsAccuracy)}` : ''})` : ''}`
-                            : (item.gps ? `GPS: ${escapeHTML(item.gps)}` : 'Awaiting GPS permission...');
+                            ? `${escapeHTML(item.locationLabel)}${item.gps ? ` • (${escapeHTML(item.gps)}${item.gpsAccuracy ? ` ${escapeHTML(item.gpsAccuracy)}` : ""})` : ""}`
+                            : (item.gps ? `GPS: ${escapeHTML(item.gps)}` : "Awaiting GPS permission...");
                         const mapsLink = item.gps
                             ? `<a href="https://maps.google.com/?q=${encodeURIComponent(item.gps)}" target="_blank" rel="noopener" class="text-sky-400 hover:underline font-bold">Open Google Maps ↗</a>`
-                            : '';
+                            : "";
 
                         return `
-                            <div class="p-5 rounded-2xl bg-[#0B101B] border ${isCall ? 'border-red-500/35' : 'border-slate-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="p-5 rounded-2xl bg-[#0B101B] border ${isCall ? "border-red-500/35" : "border-slate-800"} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                 <div class="space-y-2 min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <span class="px-2.5 py-0.5 rounded-md border text-[10px] font-extrabold uppercase ${badgeClass}">${badgeText}</span>
-                                        ${isOnlineNow ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase">● LIVE ONLINE</span>` : ''}
+                                        ${isOnlineNow ? `<span class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-extrabold uppercase">● LIVE ONLINE</span>` : ""}
                                         <span class="px-2.5 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/35 text-sky-300 font-mono text-[11px] font-bold">
-                                            ${escapeHTML(item.visitorId || 'DEV-UNKNOWN')}
+                                            ${escapeHTML(item.visitorId || "DEV-UNKNOWN")}
                                         </span>
-                                        ${item.platform ? `<span class="px-2.5 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/35 text-purple-300 text-[11px] font-bold">${escapeHTML(item.platform)}</span>` : ''}
-                                        ${item.ipAddress ? `<span class="px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[11px]">IP: ${escapeHTML(item.ipAddress)}</span>` : ''}
-                                        <span class="text-xs font-extrabold text-amber-300">${escapeHTML(item.buildingName || item.buildingId || 'Building')}</span>
+                                        ${item.platform ? `<span class="px-2.5 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/35 text-purple-300 text-[11px] font-bold">${escapeHTML(item.platform)}</span>` : ""}
+                                        ${item.ipAddress ? `<span class="px-2.5 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-300 font-mono text-[11px]">IP: ${escapeHTML(item.ipAddress)}</span>` : ""}
+                                        <span class="text-xs font-extrabold text-amber-300">${escapeHTML(item.buildingName || item.buildingId || "Building")}</span>
                                     </div>
-                                    <div class="text-sm font-bold text-white break-words">${escapeHTML(item.action || '')}</div>
-                                    ${item.isp ? `<div class="text-[11px] text-slate-400">Network / Carrier: <span class="text-slate-200 font-semibold">${escapeHTML(item.isp)}</span></div>` : ''}
+                                    <div class="text-sm font-bold text-white break-words">${escapeHTML(item.action || "")}</div>
+                                    ${item.isp ? `<div class="text-[11px] text-slate-400">Network / Carrier: <span class="text-slate-200 font-semibold">${escapeHTML(item.isp)}</span></div>` : ""}
                                     <div class="text-xs text-slate-300 flex items-center gap-2.5 flex-wrap">
                                         <span>📍 ${locText}</span>
-                                        ${mapsLink ? `<span>•</span>${mapsLink}` : ''}
+                                        ${mapsLink ? `<span>•</span>${mapsLink}` : ""}
                                     </div>
                                 </div>
                                 <div class="text-right shrink-0 font-mono space-y-0.5">
-                                    <div class="text-xs font-bold text-white">${escapeHTML(item.timeFormatted || '')}</div>
-                                    <div class="text-[11px] text-slate-500">${escapeHTML(item.dateFormatted || '')}</div>
+                                    <div class="text-xs font-bold text-white">${escapeHTML(item.timeFormatted || "")}</div>
+                                    <div class="text-[11px] text-slate-500">${escapeHTML(item.dateFormatted || "")}</div>
                                 </div>
                             </div>
                         `;
-                    }).join('');
+                    }).join("");
                 }
             }
 
             if (devContainer) {
                 const devEvents = historyLogs.filter(
-                    (item) => item.category === 'DEV_LOGIN' || item.category === 'ADMIN'
+                    (item) => item.category === "DEV_LOGIN" || item.category === "ADMIN"
                 );
 
                 if (devEvents.length === 0) {
@@ -2476,31 +2833,31 @@
                     `;
                 } else {
                     devContainer.innerHTML = devEvents.slice(0, 80).map((item) => {
-                        const isLogin = item.category === 'DEV_LOGIN';
+                        const isLogin = item.category === "DEV_LOGIN";
                         const badgeClass = isLogin
-                            ? 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40'
-                            : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40';
-                        const badgeLabel = isLogin ? 'DEV LOGIN (1x SESSION)' : 'ADMIN EDIT';
+                            ? "bg-cyan-500/20 text-cyan-300 border-cyan-500/40"
+                            : "bg-indigo-500/20 text-indigo-300 border-indigo-500/40";
+                        const badgeLabel = isLogin ? "DEV LOGIN (1x SESSION)" : "ADMIN EDIT";
 
                         return `
                             <div class="p-4 rounded-2xl bg-[#0B101B] border border-slate-800 space-y-1.5">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="px-2.5 py-0.5 rounded-md border text-[10px] font-extrabold uppercase ${badgeClass}">${badgeLabel}</span>
-                                    <span class="text-[11px] font-mono text-slate-400">${escapeHTML(item.timeFormatted || '')}</span>
+                                    <span class="text-[11px] font-mono text-slate-400">${escapeHTML(item.timeFormatted || "")}</span>
                                 </div>
-                                <div class="text-xs font-bold text-white break-words">${escapeHTML(item.action || '')}</div>
+                                <div class="text-xs font-bold text-white break-words">${escapeHTML(item.action || "")}</div>
                                 <div class="text-[11px] font-mono text-slate-400">
-                                    ${escapeHTML(item.visitorId || '')}${item.ipAddress ? ` • IP: ${escapeHTML(item.ipAddress)}` : ''} • ${escapeHTML(item.dateFormatted || '')}
+                                    ${escapeHTML(item.visitorId || "")}${item.ipAddress ? ` • IP: ${escapeHTML(item.ipAddress)}` : ""} • ${escapeHTML(item.dateFormatted || "")}
                                 </div>
                             </div>
                         `;
-                    }).join('');
+                    }).join("");
                 }
             }
         }
 
         // =========================================================================
-        // 8. SINGLE DEVELOPER AUTHENTICATION (Mayank Only) & VERIFIED GMAIL OTP
+        // 10. SINGLE DEVELOPER AUTHENTICATION (Mayank Only) & CLOUD-SYNCED GMAIL OTP
         // =========================================================================
         function computeDeterministicHash(inputStr) {
             let h1 = 0xdeadbeef ^ inputStr.length;
@@ -2523,47 +2880,42 @@
             return computeDeterministicHash(`mayank_salt_${DEFAULT_MAYANK_PASSWORD}`);
         }
 
-        function setNewMayankPassword(newPlainPassword) {
+        async function setNewMayankPassword(newPlainPassword) {
             const newHash = computeDeterministicHash(`mayank_salt_${newPlainPassword}`);
             try {
                 localStorage.setItem(MAYANK_PWD_HASH_KEY, newHash);
             } catch (e) {}
-            publishRetainedCloudRecord('auth', 'mayank_pwd', {
-                hash: newHash,
-                updatedAt: Date.now()
-            });
+            await postToGoogleCloud({ action: "saveAuth", hash: newHash });
         }
 
         function openAdminAuthGate() {
-            const gate = document.getElementById('admin-auth-gate');
-            const errEl = document.getElementById('admin-login-error');
-            const userInput = document.getElementById('admin-login-user');
-            const passInput = document.getElementById('admin-login-pass');
-            if (errEl) errEl.classList.add('hidden');
-            if (userInput) userInput.value = '';
+            const gate = document.getElementById("admin-auth-gate");
+            const errEl = document.getElementById("admin-login-error");
+            const userInput = document.getElementById("admin-login-user");
+            const passInput = document.getElementById("admin-login-pass");
+            if (errEl) errEl.classList.add("hidden");
+            if (userInput) userInput.value = "";
             if (passInput) {
-                passInput.value = '';
-                passInput.type = 'password';
+                passInput.value = "";
+                passInput.type = "password";
             }
-            if (gate) gate.classList.remove('hidden');
-            setTimeout(() => {
-                if (userInput) userInput.focus();
-            }, 40);
+            if (gate) gate.classList.remove("hidden");
+            setTimeout(() => { if (userInput) userInput.focus(); }, 40);
         }
 
         window.verifyAdminCredentials = function(event) {
             if (event) event.preventDefault();
-            const userInput = document.getElementById('admin-login-user');
-            const passInput = document.getElementById('admin-login-pass');
-            const errEl = document.getElementById('admin-login-error');
+            const userInput = document.getElementById("admin-login-user");
+            const passInput = document.getElementById("admin-login-pass");
+            const errEl = document.getElementById("admin-login-error");
 
-            const enteredUser = userInput ? userInput.value.trim() : '';
-            const enteredPass = passInput ? passInput.value : '';
+            const enteredUser = userInput ? userInput.value.trim() : "";
+            const enteredPass = passInput ? passInput.value : "";
 
             if (enteredUser === MASTER_RESET_USERNAME && enteredPass === MASTER_RESET_PASSWORD) {
-                if (errEl) errEl.classList.add('hidden');
-                if (userInput) userInput.value = '';
-                if (passInput) passInput.value = '';
+                if (errEl) errEl.classList.add("hidden");
+                if (userInput) userInput.value = "";
+                if (passInput) passInput.value = "";
                 openChangePasswordModalWithGmailOTP();
                 return;
             }
@@ -2573,31 +2925,29 @@
 
             if (isMayankUser && enteredHash === getExpectedMayankPasswordHash()) {
                 isAdminAuthenticated = true;
-                currentAdminUser = AUTHORIZED_DEV_USERNAME;
                 try {
-                    sessionStorage.setItem('help2am_admin_unlocked', 'true');
-                    sessionStorage.setItem('help2am_admin_user', AUTHORIZED_DEV_USERNAME);
+                    sessionStorage.setItem("help2am_admin_unlocked", "true");
                 } catch (e) {}
 
-                if (errEl) errEl.classList.add('hidden');
-                currentRoute = 'admin';
+                if (errEl) errEl.classList.add("hidden");
+                currentRoute = "admin";
                 publishUserPresence(false, 1);
                 updateAdminHeaderIdentity();
 
                 if (!devLoginLoggedThisSession) {
                     devLoginLoggedThisSession = true;
                     try {
-                        sessionStorage.setItem('help2am_dev_login_logged', 'true');
+                        sessionStorage.setItem("help2am_dev_login_logged", "true");
                     } catch (e) {}
 
                     const b = getActiveBuilding();
                     recordEvent({
-                        category: 'DEV_LOGIN',
+                        category: "DEV_LOGIN",
                         action: `Developer Unlocked Admin (${AUTHORIZED_DEV_USERNAME})`,
                         buildingId: b.id,
                         buildingName: b.name,
                         targetLabel: `Admin Session: ${AUTHORIZED_DEV_USERNAME}`,
-                        phone: '-',
+                        phone: "-",
                         visitorId: activeLiveVisitorId,
                         platform: detectedPlatformLabel,
                         ipAddress: detectedPublicIP,
@@ -2611,87 +2961,87 @@
                 isAdminAuthenticated = false;
                 if (errEl) {
                     errEl.textContent = "Access Denied: Invalid username or security password.";
-                    errEl.classList.remove('hidden');
+                    errEl.classList.remove("hidden");
                 }
                 if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
             }
         };
 
         window.attemptActivateChangePasswordFromGate = function() {
-            const userInput = document.getElementById('admin-login-user');
-            const passInput = document.getElementById('admin-login-pass');
-            const errEl = document.getElementById('admin-login-error');
+            const userInput = document.getElementById("admin-login-user");
+            const passInput = document.getElementById("admin-login-pass");
+            const errEl = document.getElementById("admin-login-error");
 
-            const enteredUser = userInput ? userInput.value.trim() : '';
-            const enteredPass = passInput ? passInput.value : '';
+            const enteredUser = userInput ? userInput.value.trim() : "";
+            const enteredPass = passInput ? passInput.value : "";
 
             if (enteredUser === MASTER_RESET_USERNAME && enteredPass === MASTER_RESET_PASSWORD) {
-                if (errEl) errEl.classList.add('hidden');
-                userInput.value = '';
-                passInput.value = '';
+                if (errEl) errEl.classList.add("hidden");
+                userInput.value = "";
+                passInput.value = "";
                 openChangePasswordModalWithGmailOTP();
             } else {
                 if (errEl) {
                     errEl.textContent = "Change Password Inactive: Enter master reset username & password above first.";
-                    errEl.classList.remove('hidden');
+                    errEl.classList.remove("hidden");
                 }
                 if (userInput) userInput.focus();
             }
         };
 
         window.openMasterResetAuthModal = function() {
-            const modal = document.getElementById('admin-reset-auth-modal');
-            const u = document.getElementById('master-reset-user');
-            const p = document.getElementById('master-reset-pass');
-            const err = document.getElementById('master-reset-error');
-            if (u) u.value = '';
-            if (p) p.value = '';
-            if (err) err.classList.add('hidden');
-            if (modal) modal.classList.remove('hidden');
+            const modal = document.getElementById("admin-reset-auth-modal");
+            const u = document.getElementById("master-reset-user");
+            const p = document.getElementById("master-reset-pass");
+            const err = document.getElementById("master-reset-error");
+            if (u) u.value = "";
+            if (p) p.value = "";
+            if (err) err.classList.add("hidden");
+            if (modal) modal.classList.remove("hidden");
             setTimeout(() => { if (u) u.focus(); }, 40);
         };
 
         window.closeMasterResetAuthModal = function() {
-            const modal = document.getElementById('admin-reset-auth-modal');
-            if (modal) modal.classList.add('hidden');
+            const modal = document.getElementById("admin-reset-auth-modal");
+            if (modal) modal.classList.add("hidden");
         };
 
         window.verifyMasterResetCredentials = function(event) {
             if (event) event.preventDefault();
-            const u = document.getElementById('master-reset-user').value.trim();
-            const p = document.getElementById('master-reset-pass').value;
-            const err = document.getElementById('master-reset-error');
+            const u = document.getElementById("master-reset-user").value.trim();
+            const p = document.getElementById("master-reset-pass").value;
+            const err = document.getElementById("master-reset-error");
 
             if (u === MASTER_RESET_USERNAME && p === MASTER_RESET_PASSWORD) {
-                err.classList.add('hidden');
+                err.classList.add("hidden");
                 closeMasterResetAuthModal();
                 openChangePasswordModalWithGmailOTP();
             } else {
-                err.classList.remove('hidden');
+                err.classList.remove("hidden");
                 if (navigator.vibrate) navigator.vibrate([80, 40, 80]);
             }
         };
 
         function openChangePasswordModalWithGmailOTP() {
-            const modal = document.getElementById('change-password-modal');
-            const otpInput = document.getElementById('otp-code-input');
-            const newPwdInput = document.getElementById('new-mayank-password');
-            const confirmPwdInput = document.getElementById('confirm-mayank-password');
-            const errEl = document.getElementById('change-pass-error');
+            const modal = document.getElementById("change-password-modal");
+            const otpInput = document.getElementById("otp-code-input");
+            const newPwdInput = document.getElementById("new-mayank-password");
+            const confirmPwdInput = document.getElementById("confirm-mayank-password");
+            const errEl = document.getElementById("change-pass-error");
 
-            if (otpInput) otpInput.value = '';
-            if (newPwdInput) newPwdInput.value = '';
-            if (confirmPwdInput) confirmPwdInput.value = '';
-            if (errEl) errEl.classList.add('hidden');
-            if (modal) modal.classList.remove('hidden');
+            if (otpInput) otpInput.value = "";
+            if (newPwdInput) newPwdInput.value = "";
+            if (confirmPwdInput) confirmPwdInput.value = "";
+            if (errEl) errEl.classList.add("hidden");
+            if (modal) modal.classList.remove("hidden");
 
             dispatchGmailVerificationCode();
             setTimeout(() => { if (otpInput) otpInput.focus(); }, 60);
         }
 
         window.closeChangePasswordModal = function() {
-            const modal = document.getElementById('change-password-modal');
-            if (modal) modal.classList.add('hidden');
+            const modal = document.getElementById("change-password-modal");
+            if (modal) modal.classList.add("hidden");
         };
 
         window.openGmailDirectFallback = function() {
@@ -2701,166 +3051,118 @@
             }
             const subj = encodeURIComponent(`Help at 2 AM — Verification Code: ${activeOtpCode}`);
             const body = encodeURIComponent(`Your 6-digit verification code for Mayank is: ${activeOtpCode}\n\nClick Send to save it in your Gmail Inbox/Sent.`);
-            window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(RECOVERY_GMAIL)}&su=${subj}&body=${body}`, '_blank', 'noopener');
+            window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(RECOVERY_GMAIL)}&su=${subj}&body=${body}`, "_blank", "noopener");
         };
 
-        // Verified Gmail OTP Dispatch via Google Apps Script
         window.dispatchGmailVerificationCode = async function() {
             const code = String(Math.floor(100000 + Math.random() * 900000));
             activeOtpCode = code;
             activeOtpExpiresAt = Date.now() + 10 * 60 * 1000;
 
-            const statusEl = document.getElementById('otp-dispatch-status-text');
+            const statusEl = document.getElementById("otp-dispatch-status-text");
             if (statusEl) {
                 statusEl.innerHTML = `<span class="text-sky-300 font-semibold">Sending 6-digit code via Google Mail Server to ${RECOVERY_GMAIL}...</span>`;
             }
 
-            if (GOOGLE_APPS_SCRIPT_URL && GOOGLE_APPS_SCRIPT_URL.startsWith('https://script.google.com/')) {
-                try {
-                    await fetch(GOOGLE_APPS_SCRIPT_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ code, email: RECOVERY_GMAIL })
-                    });
-                    if (statusEl) {
-                        statusEl.innerHTML = `<span class="text-emerald-300 font-bold">✓ Sent via Google Mail Server to ${RECOVERY_GMAIL}.</span> Check your Primary Inbox.`;
-                    }
-                    showToast(`Code sent to ${RECOVERY_GMAIL}`);
-                    return;
-                } catch (err) {
-                    if (statusEl) {
-                        statusEl.innerHTML = `<span class="text-red-300 font-bold">✗ Network Error:</span> Could not reach Google Apps Script. Check internet or click "Send via Gmail ↗".`;
-                    }
-                    return;
-                }
-            }
+            const res = await postToGoogleCloud({
+                action: "sendOtp",
+                code: code,
+                email: RECOVERY_GMAIL
+            });
 
-            const isHttpOrigin = window.location.protocol === 'http:' || window.location.protocol === 'https:';
-            if (!isHttpOrigin) {
+            if (res && res.ok) {
                 if (statusEl) {
-                    statusEl.innerHTML = `<span class="text-amber-300 font-bold">⚠ Local File Mode:</span> Click <span class="text-emerald-300 font-bold">"Send via Gmail ↗"</span> above.`;
+                    statusEl.innerHTML = `<span class="text-emerald-300 font-bold">✓ Sent via Google Mail Server to ${RECOVERY_GMAIL}.</span> Check your Primary Inbox.`;
                 }
-                return;
-            }
-
-            try {
-                const formData = new FormData();
-                formData.append('_subject', `Help at 2 AM — Verification Code: ${code}`);
-                formData.append('_template', 'box');
-                formData.append('_captcha', 'false');
-                formData.append('Portal', 'Help at 2 AM Admin Security');
-                formData.append('Account', AUTHORIZED_DEV_USERNAME);
-                formData.append('Verification_Code', code);
-                formData.append('Instructions', `Your 6-digit verification code to change the Admin password for Mayank is: ${code} (Valid for 10 minutes).`);
-
-                const resp = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(RECOVERY_GMAIL)}`, {
-                    method: 'POST',
-                    headers: { 'Accept': 'application/json' },
-                    body: formData
-                });
-                const data = await resp.json().catch(() => ({}));
-
-                if (resp.ok && (data.success === 'true' || data.success === true)) {
-                    if (statusEl) {
-                        statusEl.innerHTML = `<span class="text-emerald-300 font-bold">✓ Code delivered to ${RECOVERY_GMAIL}.</span> Check your Gmail Inbox or Spam folder.`;
-                    }
-                    showToast(`Verification code sent to ${RECOVERY_GMAIL}`);
-                } else {
-                    const serverReason = data.message || `HTTP ${resp.status}`;
-                    if (statusEl) {
-                        statusEl.innerHTML = `<span class="text-amber-300 font-bold">⚠ Mail Relay Notice:</span> ${escapeHTML(serverReason)}. Click <span class="text-emerald-300 font-bold">"Send via Gmail ↗"</span>.`;
-                    }
-                }
-            } catch (err) {
+                showToast(`Code sent to ${RECOVERY_GMAIL}`);
+            } else {
                 if (statusEl) {
-                    statusEl.innerHTML = `<span class="text-red-300 font-bold">✗ Mail Relay Blocked:</span> Click <span class="text-emerald-300 font-bold">"Send via Gmail ↗"</span> above.`;
+                    statusEl.innerHTML = `<span class="text-amber-300 font-bold">⚠ Google Server Busy:</span> Click <span class="text-emerald-300 font-bold">"Send via Gmail ↗"</span> above or try Resend.`;
                 }
             }
         };
 
-        window.submitPasswordChangeWithOTP = function(event) {
+        window.submitPasswordChangeWithOTP = async function(event) {
             if (event) event.preventDefault();
-            const enteredOtp = document.getElementById('otp-code-input').value.trim();
-            const newPwd = document.getElementById('new-mayank-password').value;
-            const confirmPwd = document.getElementById('confirm-mayank-password').value;
-            const errEl = document.getElementById('change-pass-error');
+            const enteredOtp = document.getElementById("otp-code-input").value.trim();
+            const newPwd = document.getElementById("new-mayank-password").value;
+            const confirmPwd = document.getElementById("confirm-mayank-password").value;
+            const errEl = document.getElementById("change-pass-error");
 
             if (!activeOtpCode || Date.now() > activeOtpExpiresAt) {
                 errEl.textContent = "Verification code expired. Click 'Resend Code' to get a new code in your Gmail.";
-                errEl.classList.remove('hidden');
+                errEl.classList.remove("hidden");
                 return;
             }
 
             if (enteredOtp !== activeOtpCode) {
                 errEl.textContent = "Invalid 6-digit verification code. Check mailtomayankguptag@gmail.com and try again.";
-                errEl.classList.remove('hidden');
+                errEl.classList.remove("hidden");
                 return;
             }
 
             if (newPwd.length < 4) {
                 errEl.textContent = "New password must be at least 4 characters long.";
-                errEl.classList.remove('hidden');
+                errEl.classList.remove("hidden");
                 return;
             }
 
             if (newPwd !== confirmPwd) {
                 errEl.textContent = "New password and Confirm password do not match.";
-                errEl.classList.remove('hidden');
+                errEl.classList.remove("hidden");
                 return;
             }
 
-            errEl.classList.add('hidden');
-            setNewMayankPassword(newPwd);
+            errEl.classList.add("hidden");
+            await setNewMayankPassword(newPwd);
             activeOtpCode = null;
 
             const b = getActiveBuilding();
             recordEvent({
-                category: 'ADMIN',
-                action: `[${AUTHORIZED_DEV_USERNAME}] Password Changed via Gmail OTP (${RECOVERY_GMAIL})`,
+                category: "ADMIN",
+                action: `[${AUTHORIZED_DEV_USERNAME}] Password Changed Permanently via Gmail OTP (${RECOVERY_GMAIL})`,
                 buildingId: b.id,
                 buildingName: b.name,
-                targetLabel: 'Credentials Updated',
-                phone: '-'
+                targetLabel: "Credentials Saved in Cloud",
+                phone: "-"
             });
 
             closeChangePasswordModal();
-            showToast("Password updated! Use username 'Mayank' with your new password to log in.");
+            showToast("Password saved permanently in Google Cloud! Sign in with 'Mayank'.");
         };
 
         window.cancelAdminGate = function() {
-            const gate = document.getElementById('admin-auth-gate');
-            if (gate) gate.classList.add('hidden');
-            window.switchRoute('user', selectedBuildingId);
+            const gate = document.getElementById("admin-auth-gate");
+            if (gate) gate.classList.add("hidden");
+            window.switchRoute("user", selectedBuildingId);
         };
 
         window.lockAdminSession = function() {
             isAdminAuthenticated = false;
             devLoginLoggedThisSession = false;
             try {
-                sessionStorage.removeItem('help2am_admin_unlocked');
-                sessionStorage.removeItem('help2am_admin_user');
-                sessionStorage.removeItem('help2am_dev_login_logged');
+                sessionStorage.removeItem("help2am_admin_unlocked");
+                sessionStorage.removeItem("help2am_dev_login_logged");
             } catch (e) {}
-            window.switchRoute('user', selectedBuildingId);
+            window.switchRoute("user", selectedBuildingId);
             showToast("Admin Console locked.");
         };
 
         window.toggleAdminPassVisibility = function() {
-            const passInput = document.getElementById('admin-login-pass');
+            const passInput = document.getElementById("admin-login-pass");
             if (!passInput) return;
-            passInput.type = passInput.type === 'password' ? 'text' : 'password';
+            passInput.type = passInput.type === "password" ? "text" : "password";
         };
 
         function startClocks() {
             const updateClock = () => {
                 const now = new Date();
-                const clockEl = document.getElementById('user-live-clock');
+                const clockEl = document.getElementById("user-live-clock");
                 if (clockEl) {
                     clockEl.textContent = now.toLocaleTimeString([], {
-                        hour: '2-digit',
-                        minute: '2-digit',
-                        second: '2-digit'
+                        hour: "2-digit",
+                        minute: "2-digit",
+                        second: "2-digit"
                     });
                 }
             };
@@ -2869,10 +3171,10 @@
         }
 
         function updateUserGPSBadge(locked) {
-            const statusEl = document.getElementById('user-gps-status');
+            const statusEl = document.getElementById("user-gps-status");
             if (!statusEl) return;
             if (locked && userCoords && userCoords.lat && userCoords.lng) {
-                const placeText = userCoords.placeName ? ` • ${escapeHTML(userCoords.placeName)}` : '';
+                const placeText = userCoords.placeName ? ` • ${escapeHTML(userCoords.placeName)}` : "";
                 statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span> GPS: ${userCoords.lat}, ${userCoords.lng}${placeText}`;
             } else if (userCoords && userCoords.placeName) {
                 statusEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 inline-block"></span> ${escapeHTML(userCoords.placeName)}`;
@@ -2882,34 +3184,34 @@
         }
 
         function copyTextSafe(text) {
-            const ta = document.createElement('textarea');
+            const ta = document.createElement("textarea");
             ta.value = text;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
             document.body.appendChild(ta);
             ta.select();
-            try { document.execCommand('copy'); } catch (e) {}
+            try { document.execCommand("copy"); } catch (e) {}
             document.body.removeChild(ta);
         }
 
         function escapeHTML(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
         }
 
         let toastTimer;
         function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-msg').textContent = msg;
-            toast.classList.remove('opacity-0', 'translate-y-3');
-            toast.classList.add('opacity-100', 'translate-y-0');
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = msg;
+            toast.classList.remove("opacity-0", "translate-y-3");
+            toast.classList.add("opacity-100", "translate-y-0");
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-3');
-                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add("opacity-0", "translate-y-3");
+                toast.classList.remove("opacity-100", "translate-y-0");
             }, 3400);
         }
     </script>
